@@ -1,0 +1,36 @@
+---
+description: Always read system.md so every change follows the EQ Offline Inventory Search vision.
+alwaysApply: true
+---
+
+# Follow the app vision in system.md
+
+`system.md` at the project root is the source of truth for this app.
+
+## Before any change
+
+Read `system.md` first whenever you touch the app: C++ sources, QML screens, themes,
+the parser, the build, or the icon. Do this even for "small" changes.
+
+## Not optional
+
+These rules from `system.md` must hold after every change:
+
+- File rules: root folder only, one character = character + server (case-insensitive),
+  newest file wins on Add Folder, a hand-picked file always replaces.
+- The three dump blocks and the real-estate file map to the location chips as written;
+  Gear list stays off by default.
+- Search (name and exact ID filters), Copy item name, and Inspect (EQResource link) behave as
+  described. There is no Compare mode; it was removed on purpose, so do not re-add it unasked.
+- 15px type floor, visible focus rings, native Windows frame with a custom-drawn interior.
+- Exactly the 10 named themes, Night Ledger default, colors only from `qml/Theme.qml`.
+- C++ builds with zero warnings; parser tests pass (`build.bat test`).
+
+## If a change would leave the vision
+
+Say which part of `system.md` it breaks and why, then wait for the user to decide.
+Do not quietly work around it.
+
+## If the user changes the vision
+
+Update `system.md` in the same change so it never drifts from the code.

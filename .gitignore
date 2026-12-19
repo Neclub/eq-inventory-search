@@ -1,0 +1,26 @@
+# Design archive (old app, sample dumps) is never pushed
+Design INFO/
+
+# Build output
+build/
+out/
+dist/
+
+# Local toolchain (CMake, Ninja, Qt installer venv)
+.tools/
+
+# Qt / CMake user files
+CMakeUserPresets.json
+CMakeLists.txt.user*
+*.qmlproject.user
+.qtcreator/
+.qmlls.ini
+
+# Editors
+.vs/
+.vscode/
+*.user
+
+# Local scratch
+build-core/
+aqtinstall.log

@@ -1,0 +1,236 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  WiX v5 Windows Installer (.msi) definition for EQ Offline Inventory Search.
+  - Per-user install (no UAC admin prompt) into %LOCALAPPDATA%\Programs\EQ Offline Inventory Search.
+  - Uses standard MSZIP cabinet compression and pure Windows Installer UI tables
+    (zero custom-action DLLs or PE wrapper stubs) to avoid antivirus ML false positives.
+-->
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Package Name="EQ Offline Inventory Search"
+           Manufacturer="EQOfflineInventory"
+           Version="$(AppVersion)"
+           UpgradeCode="F7E8DE00-5989-4D01-B829-F178DC00A283"
+           Scope="perUserOrMachine"
+           Language="1033"
+           Codepage="1252"
+           InstallerVersion="500"
+           Compressed="yes">
+
+    <SummaryInformation Description="EQ Offline Inventory Search Installer"
+                        Manufacturer="EQOfflineInventory" />
+
+    <MajorUpgrade DowngradeErrorMessage="A newer version of [ProductName] is already installed." />
+
+    <MediaTemplate EmbedCab="yes" CompressionLevel="mszip" />
+
+    <Icon Id="AppIcon.ico" SourceFile="$(RootDir)\assets\app.ico" />
+    <Property Id="ARPPRODUCTICON" Value="AppIcon.ico" />
+    <Property Id="ARPNOMODIFY" Value="1" />
+
+    <StandardDirectory Id="ProgramFiles64Folder">
+      <Directory Id="INSTALLFOLDER" Name="EQ Offline Inventory Search" />
+    </StandardDirectory>
+    <StandardDirectory Id="ProgramMenuFolder" />
+    <StandardDirectory Id="DesktopFolder" />
+
+    <Feature Id="MainFeature" Title="EQ Offline Inventory Search" Level="1">
+      <Component Id="MainExecutable" Directory="INSTALLFOLDER">
+        <File Id="MainExe" Source="$(StageDir)\EQOfflineInventory.exe" KeyPath="yes" />
+      </Component>
+
+      <Files Directory="INSTALLFOLDER" Include="$(StageDir)\**">
+        <Exclude Files="$(StageDir)\EQOfflineInventory.exe" />
+      </Files>
+
+      <Component Id="StartMenuShortcut" Directory="ProgramMenuFolder">
+        <Shortcut Id="AppStartMenuShortcut"
+                  Name="EQ Offline Inventory Search"
+                  Description="Search EverQuest character inventory dumps offline"
+                  Target="[#MainExe]"
+                  WorkingDirectory="INSTALLFOLDER"
+                  Icon="AppIcon.ico" />
+        <RegistryValue Root="HKCU"
+                       Key="Software\EQOfflineInventory\Installer"
+                       Name="StartMenuShortcut"
+                       Type="integer"
+                       Value="1"
+                       KeyPath="yes" />
+      </Component>
+
+      <Component Id="DesktopShortcut"
+                 Directory="DesktopFolder"
+                 Condition="INSTALLDESKTOPSHORTCUT = 1">
+        <Shortcut Id="AppDesktopShortcut"
+                  Name="EQ Offline Inventory Search"
+                  Description="Search EverQuest character inventory dumps offline"
+                  Target="[#MainExe]"
+                  WorkingDirectory="INSTALLFOLDER"
+                  Icon="AppIcon.ico" />
+        <RegistryValue Root="HKCU"
+                       Key="Software\EQOfflineInventory\Installer"
+                       Name="DesktopShortcut"
+                       Type="integer"
+                       Value="1"
+                       KeyPath="yes" />
+      </Component>
+    </Feature>
+
+    <!-- Pure native Windows Installer UI (no custom action DLLs). -->
+    <UI Id="MinimalNativeUI">
+      <Property Id="DefaultUIFont" Value="DlgFont8" />
+      <Property Id="ErrorDialog" Value="ErrorDlg" />
+
+      <TextStyle Id="DlgFont8" FaceName="Segoe UI" Size="9" />
+      <TextStyle Id="DlgTitleFont" FaceName="Segoe UI" Size="12" Bold="yes" />
+
+      <Dialog Id="WelcomeDlg" Width="370" Height="220" Title="[ProductName] Setup">
+        <Control Id="Title" Type="Text" X="20" Y="18" Width="330" Height="24" Transparent="yes" NoPrefix="yes"
+                 Text="{\DlgTitleFont}Install [ProductName] [ProductVersion]" />
+        <Control Id="Description" Type="Text" X="20" Y="50" Width="330" Height="48" Transparent="yes" NoPrefix="yes"
+                 Text="This will install [ProductName] for your Windows user account (no administrator rights needed) and add a Start Menu shortcut." />
+        <Control Id="DesktopCheckBox" Type="CheckBox" X="20" Y="110" Width="260" Height="18"
+                 Property="INSTALLDESKTOPSHORTCUT" CheckBoxValue="1"
+                 Text="Create a &amp;desktop shortcut" />
+        <Control Id="BottomLine" Type="Line" X="0" Y="176" Width="370" Height="0" />
+        <Control Id="Install" Type="PushButton" X="230" Y="190" Width="56" Height="17" Default="yes" Text="&amp;Install">
+          <Publish Event="EndDialog" Value="Return" />
+        </Control>
+        <Control Id="Cancel" Type="PushButton" X="294" Y="190" Width="56" Height="17" Cancel="yes" Text="Cancel">
+          <Publish Event="EndDialog" Value="Exit" />
+        </Control>
+      </Dialog>
+
+      <Dialog Id="MaintenanceDlg" Width="370" Height="220" Title="[ProductName] Setup">
+        <Control Id="Title" Type="Text" X="20" Y="18" Width="330" Height="24" Transparent="yes" NoPrefix="yes"
+                 Text="{\DlgTitleFont}[ProductName] [ProductVersion]" />
+        <Control Id="Description" Type="Text" X="20" Y="50" Width="330" Height="48" Transparent="yes" NoPrefix="yes"
+                 Text="[ProductName] is already installed. Click Remove to uninstall it from your user account, or Cancel to exit." />
+        <Control Id="BottomLine" Type="Line" X="0" Y="176" Width="370" Height="0" />
+        <Control Id="Remove" Type="PushButton" X="230" Y="190" Width="56" Height="17" Default="yes" Text="&amp;Remove">
+          <Publish Property="REMOVE" Value="ALL" />
+          <Publish Event="EndDialog" Value="Return" />
+        </Control>
+        <Control Id="Cancel" Type="PushButton" X="294" Y="190" Width="56" Height="17" Cancel="yes" Text="Cancel">
+          <Publish Event="EndDialog" Value="Exit" />
+        </Control>
+      </Dialog>
+
+      <Dialog Id="ProgressDlg" Width="370" Height="220" Title="[ProductName] Setup" Modeless="yes">
+        <Control Id="Title" Type="Text" X="20" Y="18" Width="330" Height="24" Transparent="yes" NoPrefix="yes"
+                 Text="{\DlgTitleFont}Configuring [ProductName]..." />
+        <Control Id="ActionText" Type="Text" X="20" Y="60" Width="330" Height="18" Transparent="yes" NoPrefix="yes" Text="Please wait...">
+          <Subscribe Event="ActionText" Attribute="Text" />
+        </Control>
+        <Control Id="ProgressBar" Type="ProgressBar" X="20" Y="86" Width="330" Height="14" ProgressBlocks="yes" Text="Progress done">
+          <Subscribe Event="SetProgress" Attribute="Progress" />
+        </Control>
+        <Control Id="BottomLine" Type="Line" X="0" Y="176" Width="370" Height="0" />
+        <Control Id="Cancel" Type="PushButton" X="294" Y="190" Width="56" Height="17" Cancel="yes" Text="Cancel">
+          <Publish Event="SpawnDialog" Value="CancelDlg" />
+        </Control>
+      </Dialog>
+
+      <Dialog Id="CancelDlg" Width="260" Height="85" Title="[ProductName] Setup">
+        <Control Id="Text" Type="Text" X="20" Y="15" Width="220" Height="30" Transparent="yes" NoPrefix="yes"
+                 Text="Are you sure you want to cancel [ProductName] installation?" />
+        <Control Id="Yes" Type="PushButton" X="72" Y="55" Width="56" Height="17" Text="&amp;Yes">
+          <Publish Event="EndDialog" Value="Exit" />
+        </Control>
+        <Control Id="No" Type="PushButton" X="132" Y="55" Width="56" Height="17" Default="yes" Cancel="yes" Text="&amp;No">
+          <Publish Event="EndDialog" Value="Return" />
+        </Control>
+      </Dialog>
+
+      <Dialog Id="ExitDlg" Width="370" Height="220" Title="[ProductName] Setup">
+        <Control Id="Title" Type="Text" X="20" Y="18" Width="330" Height="24" Transparent="yes" NoPrefix="yes"
+                 Text="{\DlgTitleFont}Completed [ProductName] Setup" />
+        <Control Id="Description" Type="Text" X="20" Y="50" Width="330" Height="48" Transparent="yes" NoPrefix="yes"
+                 Text="Setup has finished. Click Finish to close this window." />
+        <Control Id="BottomLine" Type="Line" X="0" Y="176" Width="370" Height="0" />
+        <Control Id="Finish" Type="PushButton" X="294" Y="190" Width="56" Height="17" Default="yes" Cancel="yes" Text="&amp;Finish">
+          <Publish Event="EndDialog" Value="Return" />
+        </Control>
+      </Dialog>
+
+      <Dialog Id="UserExitDlg" Width="370" Height="220" Title="[ProductName] Setup">
+        <Control Id="Title" Type="Text" X="20" Y="18" Width="330" Height="24" Transparent="yes" NoPrefix="yes"
+                 Text="{\DlgTitleFont}[ProductName] Setup Was Interrupted" />
+        <Control Id="Description" Type="Text" X="20" Y="50" Width="330" Height="48" Transparent="yes" NoPrefix="yes"
+                 Text="Setup was cancelled before [ProductName] was modified. Click Finish to exit." />
+        <Control Id="BottomLine" Type="Line" X="0" Y="176" Width="370" Height="0" />
+        <Control Id="Finish" Type="PushButton" X="294" Y="190" Width="56" Height="17" Default="yes" Cancel="yes" Text="&amp;Finish">
+          <Publish Event="EndDialog" Value="Return" />
+        </Control>
+      </Dialog>
+
+      <Dialog Id="FatalErrorDlg" Width="370" Height="220" Title="[ProductName] Setup">
+        <Control Id="Title" Type="Text" X="20" Y="18" Width="330" Height="24" Transparent="yes" NoPrefix="yes"
+                 Text="{\DlgTitleFont}[ProductName] Setup Ended Prematurely" />
+        <Control Id="Description" Type="Text" X="20" Y="50" Width="330" Height="48" Transparent="yes" NoPrefix="yes"
+                 Text="Setup ended prematurely because of an error. Your system has not been modified." />
+        <Control Id="BottomLine" Type="Line" X="0" Y="176" Width="370" Height="0" />
+        <Control Id="Finish" Type="PushButton" X="294" Y="190" Width="56" Height="17" Default="yes" Cancel="yes" Text="&amp;Finish">
+          <Publish Event="EndDialog" Value="Return" />
+        </Control>
+      </Dialog>
+
+      <Dialog Id="FilesInUse" Width="370" Height="220" Title="[ProductName] Setup" KeepModeless="yes">
+        <Control Id="Title" Type="Text" X="20" Y="18" Width="330" Height="24" Transparent="yes" NoPrefix="yes"
+                 Text="{\DlgTitleFont}Files in Use" />
+        <Control Id="Description" Type="Text" X="20" Y="44" Width="330" Height="24" Transparent="yes" NoPrefix="yes"
+                 Text="The following applications are using files that need to be updated. Close them and click Retry." />
+        <Control Id="List" Type="ListBox" X="20" Y="74" Width="330" Height="88" Property="FileInUseProcess" Sorted="yes" />
+        <Control Id="BottomLine" Type="Line" X="0" Y="176" Width="370" Height="0" />
+        <Control Id="Retry" Type="PushButton" X="166" Y="190" Width="56" Height="17" Default="yes" Text="&amp;Retry">
+          <Publish Event="EndDialog" Value="Retry" />
+        </Control>
+        <Control Id="Ignore" Type="PushButton" X="230" Y="190" Width="56" Height="17" Text="&amp;Ignore">
+          <Publish Event="EndDialog" Value="Ignore" />
+        </Control>
+        <Control Id="Exit" Type="PushButton" X="294" Y="190" Width="56" Height="17" Cancel="yes" Text="E&amp;xit">
+          <Publish Event="EndDialog" Value="Exit" />
+        </Control>
+      </Dialog>
+
+      <Dialog Id="ErrorDlg" Width="270" Height="105" Title="[ProductName] Setup" ErrorDialog="yes">
+        <Control Id="ErrorText" Type="Text" X="20" Y="15" Width="230" Height="45" TabSkip="no" NoPrefix="yes" Text="Information text" />
+        <Control Id="Y" Type="PushButton" X="100" Y="72" Width="56" Height="17" TabSkip="yes" Text="&amp;Yes">
+          <Publish Event="EndDialog" Value="ErrorYes" />
+        </Control>
+        <Control Id="A" Type="PushButton" X="100" Y="72" Width="56" Height="17" TabSkip="yes" Text="&amp;Abort">
+          <Publish Event="EndDialog" Value="ErrorAbort" />
+        </Control>
+        <Control Id="C" Type="PushButton" X="100" Y="72" Width="56" Height="17" TabSkip="yes" Text="&amp;Cancel">
+          <Publish Event="EndDialog" Value="ErrorCancel" />
+        </Control>
+        <Control Id="I" Type="PushButton" X="100" Y="72" Width="56" Height="17" TabSkip="yes" Text="&amp;Ignore">
+          <Publish Event="EndDialog" Value="ErrorIgnore" />
+        </Control>
+        <Control Id="N" Type="PushButton" X="100" Y="72" Width="56" Height="17" TabSkip="yes" Text="&amp;No">
+          <Publish Event="EndDialog" Value="ErrorNo" />
+        </Control>
+        <Control Id="O" Type="PushButton" X="100" Y="72" Width="56" Height="17" TabSkip="yes" Text="&amp;OK">
+          <Publish Event="EndDialog" Value="ErrorOk" />
+        </Control>
+        <Control Id="R" Type="PushButton" X="100" Y="72" Width="56" Height="17" TabSkip="yes" Text="&amp;Retry">
+          <Publish Event="EndDialog" Value="ErrorRetry" />
+        </Control>
+      </Dialog>
+
+      <InstallUISequence>
+        <Show Dialog="WelcomeDlg" Before="ProgressDlg" Condition="NOT Installed" />
+        <Show Dialog="MaintenanceDlg" Before="ProgressDlg" Condition="Installed AND NOT RESUME AND NOT Preselected" />
+        <Show Dialog="ProgressDlg" After="MigrateFeatureStates" />
+        <Show Dialog="ExitDlg" OnExit="success" />
+        <Show Dialog="UserExitDlg" OnExit="cancel" />
+        <Show Dialog="FatalErrorDlg" OnExit="error" />
+      </InstallUISequence>
+
+      <AdminUISequence>
+        <Show Dialog="FatalErrorDlg" OnExit="error" />
+        <Show Dialog="UserExitDlg" OnExit="cancel" />
+        <Show Dialog="ExitDlg" OnExit="success" />
+      </AdminUISequence>
+    </UI>
+  </Package>
+</Wix>
