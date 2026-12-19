@@ -1,0 +1,49 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="style.css">
+<style>
+  body { height: 700px; }
+  .grid { margin-top: 20px; padding: 10px 24px; }
+  .head { display: flex; padding: 10px 0 12px; border-bottom: 1px solid var(--hairline); color: var(--kicker); font-weight: 600; font-size: 15px; letter-spacing: .1em; text-transform: uppercase; }
+  .row { display: flex; align-items: center; padding: 11px 0; border-bottom: 1px solid var(--edge); }
+  .row:last-child { border-bottom: 0; }
+  .src { width: 470px; font-size: 18px; } .src small { display: block; color: var(--text2); font-size: 15px; margin-top: 2px; }
+  .ar { width: 90px; color: var(--primary); } .ar svg { width: 60px; height: 24px; }
+  .dst { flex: 1; display: flex; align-items: center; gap: 14px; }
+  .off-note { color: var(--warning); font-size: 16px; font-weight: 600; }
+  .on-note { color: var(--text2); font-size: 15px; }
+  .file { font-family: "Cascadia Mono", Consolas, monospace; color: var(--link); font-size: 16px; }
+  .head .src { width: 470px; } .head .ar { width: 90px; }
+</style></head><body>
+  <div class="kicker">Where items live</div>
+  <h1>Which part of a dump becomes which chip</h1>
+  <div class="card grid">
+    <div class="head"><div class="src">In the file</div><div class="ar"></div><div class="dst">In the app</div></div>
+
+    <div class="row"><div class="src">Worn slots<small>Charm, Head, Primary, Cloak …</small></div>
+      <div class="ar"><svg viewBox="0 0 60 24"><path d="M2 12h50M42 4l10 8-10 8" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="dst"><span class="chip"><svg viewBox="0 0 16 16" fill="none" stroke="#9BD4FF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>Equipped</span><span class="on-note">on by default</span></div></div>
+
+    <div class="row"><div class="src">General 1 – General 10<small>and everything inside the bags</small></div>
+      <div class="ar"><svg viewBox="0 0 60 24"><path d="M2 12h50M42 4l10 8-10 8" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="dst"><span class="chip"><svg viewBox="0 0 16 16" fill="none" stroke="#9BD4FF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>Bags</span><span class="on-note">on by default</span></div></div>
+
+    <div class="row"><div class="src">Bank1, Bank2 …<small>bank slots and their bags</small></div>
+      <div class="ar"><svg viewBox="0 0 60 24"><path d="M2 12h50M42 4l10 8-10 8" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="dst"><span class="chip"><svg viewBox="0 0 16 16" fill="none" stroke="#9BD4FF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>Bank</span><span class="on-note">on by default</span></div></div>
+
+    <div class="row"><div class="src">SharedBank1, SharedBank2<small>shown per character, not merged</small></div>
+      <div class="ar"><svg viewBox="0 0 60 24"><path d="M2 12h50M42 4l10 8-10 8" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="dst"><span class="chip"><svg viewBox="0 0 16 16" fill="none" stroke="#9BD4FF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>Shared Bank</span><span class="on-note">on by default</span></div></div>
+
+    <div class="row"><div class="src">KeyRing block<small>mounts, illusions, familiars</small></div>
+      <div class="ar"><svg viewBox="0 0 60 24"><path d="M2 12h50M42 4l10 8-10 8" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="dst"><span class="chip"><svg viewBox="0 0 16 16" fill="none" stroke="#9BD4FF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>Key Ring</span><span class="on-note">on by default</span></div></div>
+
+    <div class="row"><div class="src">The <span class="file">-RealEstate.txt</span> file<small>items placed in houses</small></div>
+      <div class="ar"><svg viewBox="0 0 60 24"><path d="M2 12h50M42 4l10 8-10 8" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="dst"><span class="chip"><svg viewBox="0 0 16 16" fill="none" stroke="#9BD4FF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>Real Estate</span><span class="on-note">on by default</span></div></div>
+
+    <div class="row"><div class="src">Equipment list<small>repeats the gear you already wear</small></div>
+      <div class="ar"><svg viewBox="0 0 60 24"><path d="M2 12h50M42 4l10 8-10 8" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 7"/></svg></div>
+      <div class="dst"><span class="chip off">Gear list</span><span class="off-note">off by default</span></div></div>
+  </div>
+</body></html>

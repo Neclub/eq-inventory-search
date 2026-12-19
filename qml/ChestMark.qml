@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Shapes
 
-// The app chest, dimmed, sitting on a soft halo. Used in the no-files empty state.
+// The app icon (leather backpack), dimmed, sitting on a soft halo. Used in the no-files empty state.
 Item {
     implicitWidth: 150
     implicitHeight: 130

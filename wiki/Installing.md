@@ -12,6 +12,10 @@ The installer:
 
 Needs Windows 10 or 11 (64-bit). Nothing else to install.
 
+The first time you open it, the app looks like this. Next, [get your files](Getting-Your-Files) out of EverQuest.
+
+![The app on first launch, with no files loaded](images/app-empty.png)
+
 ## Windows SmartScreen
 
 The installer is not code-signed, so Windows may show "Windows protected your PC" the first time.

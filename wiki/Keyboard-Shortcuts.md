@@ -1,5 +1,7 @@
 # Keyboard shortcuts
 
+![The keyboard shortcuts, grouped by where they work](images/keyboard-shortcuts.png)
+
 | Keys | Does |
 |---|---|
 | **Ctrl+F** | jump to the Item name search box |

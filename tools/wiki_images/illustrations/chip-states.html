@@ -1,0 +1,46 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="style.css">
+<style>
+  body { height: 560px; }
+  .cols { display: flex; gap: 28px; margin-top: 22px; }
+  .panel { flex: 1; padding: 22px 24px 24px; }
+  .panel h2 { font-size: 20px; font-weight: 600; margin-bottom: 4px; }
+  .panel p { color: var(--text2); font-size: 16px; margin-bottom: 18px; }
+  .demo { display: flex; align-items: center; gap: 16px; margin-bottom: 16px; }
+  .demo .t { font-size: 17px; color: var(--text2); }
+  .demo .t b { color: var(--text); font-weight: 600; }
+  .menu { width: 300px; padding: 8px; border-radius: 10px; background: var(--raised); border: 1px solid var(--hairline); box-shadow: 0 12px 28px rgba(0,0,0,.5); margin-top: 6px; }
+  .menu div { padding: 9px 12px; border-radius: 6px; font-size: 17px; }
+  .menu .hl { background: rgba(76,141,255,.25); }
+  .menu .dng { color: var(--danger); }
+  .tip { margin-top: 12px; padding: 10px 14px; border-radius: 8px; background: var(--raised); border: 1px solid var(--hairline); font-size: 15px; line-height: 1.5; width: 300px; }
+  .tip b { font-weight: 600; } .tip span { color: var(--text2); }
+  .cursor { display: inline-block; width: 22px; height: 22px; margin-left: -8px; margin-top: 30px; }
+</style></head><body>
+  <div class="kicker">Loaded characters</div>
+  <h1>Show or hide a character</h1>
+  <div class="cols">
+    <div class="card panel">
+      <h2>Check or empty ring</h2>
+      <p>State never relies on color alone. Click the chip, or press Space, to switch it.</p>
+      <div class="demo">
+        <span class="chip"><svg viewBox="0 0 16 16" fill="none" stroke="#9BD4FF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>Aldwyn</span>
+        <div class="t"><b>Check</b> = items are included</div>
+      </div>
+      <div class="demo">
+        <span class="chip off"><svg viewBox="0 0 16 16" fill="none" stroke="#94A3BB" stroke-width="1.8"><circle cx="8" cy="8" r="5.2"/></svg>Brindle</span>
+        <div class="t"><b>Empty ring</b> = items are hidden</div>
+      </div>
+      <div class="tip"><b>Hover for details</b><br><span>Server: firiona<br>Files: inventory, house<br>Items: 142</span></div>
+    </div>
+    <div class="card panel">
+      <h2>Right-click for more</h2>
+      <p>Or press the Menu key on the focused chip.</p>
+      <span class="chip"><svg viewBox="0 0 16 16" fill="none" stroke="#9BD4FF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>Corvus</span>
+      <div class="menu">
+        <div class="hl">Show only Corvus</div>
+        <div>Show all characters</div>
+        <div class="dng">Remove Corvus</div>
+      </div>
+    </div>
+  </div>
+</body></html>

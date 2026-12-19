@@ -156,11 +156,16 @@ These are not optional.
 - **Help → Online guide (wiki)** opens `https://github.com/Neclub/eq-offline-inventory-search/wiki` in the
   browser. The wiki's source pages live in `wiki/` in this repo; when app behavior changes, update the
   matching wiki page and push it to the GitHub wiki repo (`eq-offline-inventory-search.wiki.git`).
+  The wiki's pictures are in `wiki/images/` (push that folder too). `tools/wiki_images/` remakes them:
+  `capture_screens.ps1` takes real-app screenshots of made-up characters (capture mode, never real inventories),
+  and `render_illustrations.ps1` draws the diagrams from the HTML in `tools/wiki_images/illustrations/`
+  (Night Ledger colors). Re-run both after a UI change.
 - **How to use** starts with "Get your files out of EverQuest": the in-game commands
   `/outputfile inventory` and `/outputfile realestate`, each with its own **Copy** button (one command
   per button, because the game accepts one command at a time; the button reads "Copied" for ~2 seconds),
   the saved file names, and a tip to make a social hotkey for each command. Loading and searching follow.
-- Icon: gold-trimmed chest with a magnifying glass, transparent background, 16–256px in `app.ico`.
+- Icon: photorealistic brown leather backpack with brass buckles and a brass magnifying glass (a character's
+  inventory, not a chest), transparent background, 16–256px in `app.ico`.
 
 Keyboard: `Ctrl+F` search box, `Ctrl+O` add files, `Ctrl+Shift+O` add folder,
 `F1` help.
@@ -221,7 +226,10 @@ run_gui.bat        :: build, then run the staged app without installing
   newest-file-wins, the Windows-1252 fallback, and the update logic (version comparison, reading the GitHub
   release JSON, trusted installer URLs). Tests that need the private sample files skip
   when `Design INFO/` is absent.
-- `icon_forge` regenerates the PNGs and `app.ico` from `assets/icon.svg`.
+- `icon_forge` regenerates the PNGs and `app.ico` from `assets/icon-source.jpg` (a photo on a flat pure-green
+  background; the green is keyed out, the subject is centered, and `assets/icon-cutout.png` keeps the full-size
+  transparent cutout). It also accepts an `.svg`; `assets/icon.svg` is the older drawn version, kept as a fallback.
+  Run: `build\icon_forge.exe assets\icon-source.jpg assets` (Qt's `bin` folder on `PATH`), then `build.bat`.
 
 ## Repo
 

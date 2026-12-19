@@ -11,6 +11,8 @@ the last folder you used, or the default EverQuest folder if it exists.
 - A character's inventory and real-estate files are merged into one character.
 - A character with only a real-estate file still shows up.
 
+![Which file is used: Add Folder keeps the newest, Add Files uses the one you pick](images/newest-file-wins.png)
+
 A character is the **name + server**, ignoring upper and lower case. `Bob_firiona` and `bob_Firiona`
 are the same character; `Bob_firiona` and `Bob_mischief` are two.
 
@@ -32,8 +34,16 @@ onto new rows instead of scrolling.
 - Hover a chip to see its server, persona class, which files are loaded, and item count.
 - **Clear** removes every character.
 
+![Five character chips, all included, each with a check](images/app-overview.png)
+
+![A check means included, an empty ring means hidden; right-click for Show only, Show all, or Remove](images/chip-states.png)
+
+![Right-click a chip and choose Show only: only Aldwyn's items are listed](images/app-only-one.png)
+
 Click the **Loaded Characters** header to collapse the section to one summary line, such as
 "3 of 12 characters shown". The app remembers whether it was collapsed.
+
+![The Loaded Characters section collapsed to one summary line](images/app-collapsed.png)
 
 ## What is remembered
 

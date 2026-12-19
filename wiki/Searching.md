@@ -15,7 +15,11 @@ The table updates as you type.
 
 **Reset** puts every filter back to its default. **Find Items** runs the search again.
 
+![Searching by Item ID: only item 5504 is shown](images/app-search-id.png)
+
 ## Location chips
+
+![Which part of a dump file becomes which location chip](images/location-map.png)
 
 | Chip | Covers | On by default |
 |---|---|---|
@@ -48,6 +52,8 @@ The bottom line reads like "7 files loaded · 3,861 results".
   See [Troubleshooting](Troubleshooting).
 
 ## No results?
+
+![The "No items match these filters" message with a Reset filters link](images/app-no-matches.png)
 
 - Check the location chips: the item may be somewhere that is switched off.
 - Check that the character is not hidden (empty ring on its chip).

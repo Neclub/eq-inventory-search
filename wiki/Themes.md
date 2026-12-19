@@ -3,7 +3,11 @@
 Pick a theme from the **theme dropdown** in the header (left of Help), or from **Help → Themes**.
 Each shows a color swatch, and the current one has a check. The choice is saved.
 
+![The theme dropdown open in the header, showing all ten themes](images/app-theme-picker.png)
+
 Themes only change colors, never the layout or text size.
+
+![All ten themes side by side](images/themes-overview.png)
 
 | Theme | Feel |
 |---|---|
@@ -19,6 +23,8 @@ Themes only change colors, never the layout or text size.
 | **High Contrast** | black, white, yellow links and focus, extra-thick focus ring |
 
 ## Easier to read
+
+![High Contrast theme: black, white, and yellow with thick focus rings](images/theme-high-contrast.png)
 
 - All text you need to read is at least 15 pixels tall.
 - **High Contrast** gives the strongest contrast and the most visible keyboard focus.

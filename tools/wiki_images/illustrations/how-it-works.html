@@ -1,0 +1,59 @@
+﻿<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="style.css">
+<style>
+  body { height: 450px; }
+  .row { display: flex; align-items: stretch; gap: 0; margin-top: 26px; }
+  .step { width: 305px; padding: 20px 22px; position: relative; }
+  .step h2 { font-size: 20px; font-weight: 600; margin: 6px 0 12px; }
+  .num { position: absolute; top: -16px; left: 20px; width: 34px; height: 34px; border-radius: 17px;
+         background: var(--primary); color: #fff; font-weight: 700; font-size: 18px; display: grid; place-items: center; }
+  .gap { width: 90px; display: grid; place-items: center; }
+  .gap svg { width: 80px; height: 40px; }
+  .chat { background: #070B14; border: 1px solid var(--hairline); border-radius: 8px; padding: 10px 12px; margin-bottom: 8px; font-size: 16px; color: var(--halo); }
+  .chat span { color: var(--muted); }
+  .file { display: flex; align-items: center; gap: 10px; background: var(--raised); border: 1px solid var(--hairline);
+          border-radius: 8px; padding: 7px 10px; margin-bottom: 8px; font-size: 15px; }
+  .file svg { flex: none; width: 18px; height: 18px; }
+  .mini { font-size: 15px; }
+  .mini .h { display: flex; color: var(--kicker); font-weight: 600; font-size: 13px; letter-spacing: .08em; padding: 6px 8px; border-bottom: 1px solid var(--hairline); }
+  .mini .r { display: flex; padding: 7px 8px; }
+  .mini .r:nth-child(odd) { background: var(--zebra); }
+  .mini .a { width: 100px; color: var(--text2); } .mini .b { flex: 1; white-space: nowrap; font-weight: 600; } .mini .c { width: 86px; color: var(--text2); }
+  .search { display:flex; align-items:center; gap:10px; height:38px; padding:0 12px; border:1px solid var(--hairline); border-radius:8px; background:var(--raised); font-size:17px; margin-bottom:8px; } .search svg{width:18px;height:18px}
+  .note { color: var(--text2); font-size: 15px; margin-top: 4px; }
+</style></head><body>
+  <div class="kicker">How it works</div>
+  <h1>From EverQuest to a searchable list</h1>
+  <div class="row">
+    <div class="card step">
+      <div class="num">1</div>
+      <h2>In EverQuest</h2>
+      <div class="chat mono"><span>&gt;</span> /outputfile inventory</div>
+      <div class="chat mono"><span>&gt;</span> /outputfile realestate</div>
+      <div class="note">Type each command in the chat box, one at a time, on every character.</div>
+    </div>
+    <div class="gap"><svg viewBox="0 0 80 40" class="arrow"><path d="M4 20h64M54 7l16 13-16 13" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="card step">
+      <div class="num">2</div>
+      <h2>Text files appear</h2>
+      <div class="file"><svg viewBox="0 0 24 24" fill="none" stroke="#9BD4FF" stroke-width="2"><path d="M6 2h8l5 5v15H6z"/><path d="M14 2v5h5"/></svg>Aldwyn_firiona-Inventory.txt</div>
+      <div class="file"><svg viewBox="0 0 24 24" fill="none" stroke="#9BD4FF" stroke-width="2"><path d="M6 2h8l5 5v15H6z"/><path d="M14 2v5h5"/></svg>Brindle_firiona-Inventory.txt</div>
+      <div class="file"><svg viewBox="0 0 24 24" fill="none" stroke="#F5C16C" stroke-width="2"><path d="M6 2h8l5 5v15H6z"/><path d="M14 2v5h5"/></svg>Aldwyn_firiona-RealEstate.txt</div>
+      <div class="note">Saved in your EverQuest folder.</div>
+    </div>
+    <div class="gap"><svg viewBox="0 0 80 40" class="arrow"><path d="M4 20h64M54 7l16 13-16 13" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="card step">
+      <div class="num">3</div>
+      <h2>Search in the app</h2>
+      <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="#94A3BB" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>cloak</div>
+      <div class="mini">
+        <div class="r"><div class="a">Aldwyn</div><div class="b">Worn: Cloak</div></div>
+        <div class="r"><div class="a">Brindle</div><div class="b">Bag: General1</div></div>
+        <div class="r"><div class="a">Corvus</div><div class="b">Bank: Bank1</div></div>
+      </div>
+      <div class="note" style="margin-top:10px">Load the folder, then type part of a name.</div>
+    </div>
+  </div>
+</body></html>
+
+
+

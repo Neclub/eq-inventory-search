@@ -1,0 +1,33 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="style.css">
+<style>
+  body { height: 600px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 22px; }
+  .grp { padding: 18px 22px 8px; }
+  .grp h2 { font-size: 15px; letter-spacing: .12em; text-transform: uppercase; color: var(--kicker); font-weight: 600; margin-bottom: 8px; }
+  .r { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 10px 0; border-top: 1px solid var(--edge); font-size: 18px; }
+  .r:first-of-type { border-top: 0; }
+  .keys { display: flex; gap: 6px; align-items: center; white-space: nowrap; color: var(--muted); }
+  .k { display: inline-block; min-width: 36px; padding: 4px 10px; text-align: center; border-radius: 7px; background: var(--raised);
+       border: 1px solid var(--hairline); border-bottom-width: 3px; font-size: 16px; font-weight: 600; color: var(--text); }
+</style></head><body>
+  <div class="kicker">Keyboard</div>
+  <h1>Keyboard shortcuts</h1>
+  <div class="grid">
+    <div class="card grp"><h2>Anywhere</h2>
+      <div class="r"><span>Search box</span><span class="keys"><span class="k">Ctrl</span>+<span class="k">F</span></span></div>
+      <div class="r"><span>Add Files</span><span class="keys"><span class="k">Ctrl</span>+<span class="k">O</span></span></div>
+      <div class="r"><span>Add Folder</span><span class="keys"><span class="k">Ctrl</span>+<span class="k">Shift</span>+<span class="k">O</span></span></div>
+      <div class="r"><span>How to use</span><span class="keys"><span class="k">F1</span></span></div>
+      <div class="r"><span>Close a Help card</span><span class="keys"><span class="k">Esc</span></span></div>
+      <div class="r"><span>Next / previous control</span><span class="keys"><span class="k">Tab</span> <span class="k">Shift</span>+<span class="k">Tab</span></span></div>
+    </div>
+    <div class="card grp"><h2>In the results</h2>
+      <div class="r"><span>Move through results</span><span class="keys"><span class="k">↑</span><span class="k">↓</span></span></div>
+      <div class="r"><span>Open item on EQResource</span><span class="keys"><span class="k">Enter</span></span></div>
+      <h2 style="margin-top:18px">On a character chip</h2>
+      <div class="r"><span>Show or hide</span><span class="keys"><span class="k">Space</span></span></div>
+      <div class="r"><span>Open its menu</span><span class="keys"><span class="k">Menu</span></span></div>
+      <div class="r"><span>Remove it</span><span class="keys"><span class="k">Delete</span></span></div>
+    </div>
+  </div>
+</body></html>

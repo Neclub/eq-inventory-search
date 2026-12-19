@@ -6,6 +6,10 @@ A moment after it opens, the app asks GitHub once, quietly, whether a newer vers
 - **Newer version:** a card says which version is ready, with **Download and install** and **Not now**.
   **What's new** opens the release notes in your browser. **Not now** asks again next time you open the app.
 
+![How the app updates itself: quiet check, you choose, download, updated](images/update-flow.png)
+
+![The Update available card with What's new, Not now, and Download and install](images/app-update.png)
+
 ## Download and install
 
 1. The installer downloads with a progress bar. **Cancel** stops it.

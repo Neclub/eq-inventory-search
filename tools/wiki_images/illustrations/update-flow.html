@@ -1,0 +1,26 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="style.css">
+<style>
+  body { height: 420px; }
+  .row { display: flex; align-items: stretch; margin-top: 26px; }
+  .st { flex: 1; padding: 22px 16px 18px; position: relative; text-align: center; }
+  .num { position: absolute; top: -16px; left: 50%; margin-left: -17px; width: 34px; height: 34px; border-radius: 17px;
+         background: var(--primary); color: #fff; font-weight: 700; font-size: 18px; display: grid; place-items: center; }
+  .st h2 { font-size: 19px; font-weight: 600; margin: 4px 0 6px; } .st p { font-size: 16px; color: var(--text2); }
+  .gap { width: 46px; display: grid; place-items: center; color: var(--primary); } .gap svg { width: 34px; height: 24px; }
+  .ico { height: 54px; display: grid; place-items: center; } .ico svg { width: 46px; height: 46px; }
+  .bar { width: 150px; height: 12px; border-radius: 6px; background: var(--raised); border: 1px solid var(--hairline); overflow: hidden; } .bar i { display: block; width: 62%; height: 100%; background: var(--primary); }
+  .note { margin-top: 18px; padding: 14px 22px; font-size: 17px; color: var(--text2); }
+</style></head><body>
+  <div class="kicker">Updates</div>
+  <h1>How the app updates itself</h1>
+  <div class="row">
+    <div class="card st"><div class="num">1</div><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#9BD4FF" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h2>Quiet check</h2><p>One request to GitHub after the window opens.</p></div>
+    <div class="gap"><svg viewBox="0 0 34 24"><path d="M2 12h26M20 4l10 8-10 8" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="card st"><div class="num">2</div><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#F5C16C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 9h8M8 13h5"/></svg></div><h2>You choose</h2><p>Download and install, or Not now.</p></div>
+    <div class="gap"><svg viewBox="0 0 34 24"><path d="M2 12h26M20 4l10 8-10 8" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="card st"><div class="num">3</div><div class="ico"><div class="bar"><i></i></div></div><h2>Download</h2><p>Checked against GitHub's checksum.</p></div>
+    <div class="gap"><svg viewBox="0 0 34 24"><path d="M2 12h26M20 4l10 8-10 8" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="card st"><div class="num">4</div><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#3DDC97" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M7.5 12.5l3 3 6-7"/></svg></div><h2>Updated</h2><p>The app closes, upgrades in place, and opens again.</p></div>
+  </div>
+  <div class="card note">Your loaded files, hidden characters, and theme are kept. No admin prompt.</div>
+</body></html>

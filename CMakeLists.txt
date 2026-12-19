@@ -4,7 +4,7 @@ cmake_minimum_required(VERSION 3.22)
 # path contains spaces; the .rc file has no includes worth tracking.
 set(CMAKE_NINJA_CMCLDEPS_RC OFF)
 
-project(EQOfflineInventory VERSION 3.1.0 LANGUAGES CXX)
+project(EQOfflineInventory VERSION 3.1.1 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)

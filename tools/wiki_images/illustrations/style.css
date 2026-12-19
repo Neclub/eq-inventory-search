@@ -1,0 +1,37 @@
+/* Shared look for the wiki illustrations. Colors are the Night Ledger theme from qml/Theme.qml. */
+:root {
+  --canvas: #0A1020; --canvas2: #070B14;
+  --rail: #0E1522; --card: #121A2B; --raised: #182236;
+  --hairline: #2C3C58; --edge: #24324C;
+  --text: #F4F7FB; --text2: #B7C3D6; --muted: #94A3BB;
+  --kicker: #C4B5FD; --primary: #4C8DFF; --link: #9BD4FF;
+  --success: #3DDC97; --warning: #F5C16C; --danger: #FF7A85; --halo: #F2C14E;
+  --chip: rgba(76,141,255,.20); --zebra: #141D30;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1200px; background: linear-gradient(180deg, var(--canvas), var(--canvas2)); }
+body {
+  font-family: "Segoe UI Variable Text", "Segoe UI", sans-serif;
+  color: var(--text); font-size: 18px; line-height: 1.35;
+  padding: 36px 40px; overflow: hidden;
+}
+h1 { font-size: 30px; font-weight: 600; }
+.kicker { font-size: 15px; letter-spacing: .12em; text-transform: uppercase; color: var(--kicker); font-weight: 600; margin-bottom: 6px; }
+.sub { color: var(--text2); font-size: 18px; margin-top: 6px; }
+.card {
+  background: var(--card); border: 1px solid var(--edge); border-radius: 14px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.45);
+}
+.mono { font-family: "Cascadia Mono", Consolas, monospace; }
+.chip {
+  display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 16px;
+  border-radius: 19px; border: 1.5px solid var(--primary); background: var(--chip);
+  font-size: 17px; white-space: nowrap;
+}
+.chip.off { border-color: var(--hairline); background: var(--raised); color: var(--text2); border-style: dashed; }
+.chip svg { width: 16px; height: 16px; }
+.pill {
+  display: inline-block; padding: 2px 12px; border-radius: 12px; font-size: 15px; font-weight: 600;
+  background: rgba(76,141,255,.18); border: 1px solid var(--primary); color: var(--link);
+}
+.arrow { color: var(--primary); }

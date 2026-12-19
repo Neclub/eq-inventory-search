@@ -1,0 +1,30 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="style.css">
+<style>
+  body { height: 470px; }
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 22px; }
+  .w { padding: 18px 18px 18px; }
+  .pic { height: 120px; margin-bottom: 14px; display: grid; place-items: center; }
+  .w h2 { font-size: 19px; font-weight: 600; margin-bottom: 4px; }
+  .w p { font-size: 16px; color: var(--text2); }
+  .row { display: flex; width: 100%; font-size: 15px; padding: 8px 10px; border-radius: 6px; background: var(--zebra); gap: 10px; align-items: center; }
+  .row .n { flex: 1; font-weight: 600; } .row .id { color: var(--link); }
+  .row.sel { background: #1E3A5F; }
+  .under { text-decoration: underline; text-underline-offset: 3px; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 18px; border-radius: 8px; border: 1px solid var(--hairline); font-size: 16px; }
+  .btn svg { width: 16px; height: 16px; }
+  .key { display: inline-block; min-width: 70px; text-align: center; padding: 8px 14px; border-radius: 8px; background: var(--raised); border: 1px solid var(--hairline); border-bottom-width: 4px; font-size: 20px; font-weight: 600; }
+  .ptr { color: var(--halo); margin-left: 4px; }
+  .out { margin-top: 20px; padding: 16px 22px; display: flex; align-items: center; gap: 16px; font-size: 18px; color: var(--text2); }
+  .out b { color: var(--link); font-weight: 600; } .out svg { width: 34px; height: 24px; color: var(--primary); flex: none; }
+</style></head><body>
+  <div class="kicker">Inspect an item</div>
+  <h1>Four ways to open the item page</h1>
+  <div class="grid">
+    <div class="card w"><div class="pic"><div class="row"><span class="n">Cloak of Flames</span><span class="id under">20763</span></div></div><h2>Click the ID</h2><p>The blue Item ID is a link.</p></div>
+    <div class="card w"><div class="pic"><div class="row"><span class="n">Cloak of Flames</span><span class="id">20763</span></div><span class="ptr" style="font-size:15px;margin-top:70px;position:absolute">double-click</span></div><h2>Double-click</h2><p>Double-click anywhere on the row.</p></div>
+    <div class="card w"><div class="pic"><span class="key">Enter</span></div><h2>Press Enter</h2><p>With a row selected.</p></div>
+    <div class="card w"><div class="pic"><span class="btn"><svg viewBox="0 0 24 24" fill="none" stroke="#B7C3D6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5H5V6h5"/></svg>Inspect</span></div><h2>Click Inspect</h2><p>Grey until a row is selected.</p></div>
+  </div>
+  <div class="card out"><svg viewBox="0 0 34 24"><path d="M2 12h26M20 4l10 8-10 8" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span>Opens <b>items.eqresource.com/items.php?id=20763</b> in your browser.</span></div>
+</body></html>

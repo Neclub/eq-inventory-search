@@ -1,6 +1,12 @@
+![EQ Offline Inventory Search](images/home-banner.png)
+
 # EQ Offline Inventory Search
 
 Search every character's EverQuest inventory without logging each one in.
+
+![The main window with a search for "cloak" across five characters](images/app-search-cloak.png)
+
+![From EverQuest to a searchable list: type the commands, the text files appear, search in the app](images/how-it-works.png)
 
 You ask the game to write each character's inventory to a text file, load those files here, and then
 type part of an item name to see who has it and where: worn, in bags, in the bank, in the shared bank,

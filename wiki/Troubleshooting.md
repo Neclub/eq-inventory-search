@@ -24,6 +24,8 @@ If you once picked an older file with **Add Files**, Add Folder still uses the n
 
 ## The status strip is amber
 
+![A green status strip next to an amber one that lists skipped files and unreadable lines](images/status-strip.png)
+
 - **"… files skipped"**: a file that was loaded last time has been moved or deleted. Load the folder
   again, or remove the character.
 - **"… unreadable lines ignored"**: some lines in a file did not look like inventory rows. The rest of

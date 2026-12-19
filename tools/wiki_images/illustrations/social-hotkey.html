@@ -1,0 +1,42 @@
+﻿<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="style.css">
+<style>
+  body { height: 500px; }
+  .steps { display: grid; grid-template-columns: .9fr 1fr 1fr 1.55fr 1fr; gap: 16px; margin-top: 24px; }
+  .s { padding: 22px 16px 18px; position: relative; text-align: center; }
+  .num { position: absolute; top: -16px; left: 50%; margin-left: -17px; width: 34px; height: 34px; border-radius: 17px;
+         background: var(--primary); color: #fff; font-weight: 700; font-size: 18px; display: grid; place-items: center; }
+  .pic > * { flex: none; } .pic > .field { flex: 1; }
+  .pic { height: 130px; display: flex; justify-content: center; align-items: center; gap: 8px; white-space: nowrap; margin-bottom: 14px; }
+  .s h2 { font-size: 18px; font-weight: 600; margin-bottom: 4px; }
+  .s p { font-size: 16px; color: var(--text2); }
+  .key { display: inline-block; min-width: 48px; padding: 8px 12px; border-radius: 8px; background: var(--raised); border: 1px solid var(--hairline);
+         border-bottom-width: 4px; font-size: 20px; font-weight: 600; }
+  .tabs { display: flex; gap: 3px; font-size: 13px; } .tabs span { padding: 5px 6px; border-radius: 6px 6px 0 0; background: var(--raised); color: var(--text2); }
+  .tabs .on { background: var(--primary); color: #fff; font-weight: 600; }
+  .btns { display: grid; grid-template-columns: repeat(3, 34px); gap: 6px; }
+  .btns i { height: 34px; border-radius: 8px; background: var(--raised); border: 1px solid var(--hairline); display: block; }
+  .btns i.sel { border: 2px solid var(--halo); box-shadow: 0 0 14px rgba(242,193,78,.45); }
+  .field { width: 100%; text-align: left; font-size: 15px; }
+  .field div { background: #070B14; border: 1px solid var(--hairline); border-radius: 6px; padding: 6px 8px; margin-top: 5px; }
+  .field .l1 { font-size: 14px; white-space: nowrap; color: var(--halo); font-family: "Cascadia Mono", Consolas, monospace; }
+  .field small { color: var(--muted); font-size: 14px; }
+  .bar { display: flex; gap: 8px; align-items: center; }
+  .bar i { width: 34px; height: 34px; border-radius: 8px; background: var(--raised); border: 1px solid var(--hairline); display: block; }
+  .bar b { width: 34px; height: 34px; border-radius: 8px; background: var(--primary); color: #fff; font-size: 14px; display: grid; place-items: center; box-shadow: 0 0 14px rgba(76,141,255,.5); }
+  .drag { color: var(--primary); }
+</style></head><body>
+  <div class="kicker">Make it one click</div>
+  <h1>A social hotkey for each command</h1>
+  <div class="steps">
+    <div class="card s"><div class="num">1</div><div class="pic"><span class="key" style="min-width:0">Ctrl</span><span class="key" style="min-width:0">O</span></div><h2>Open Actions</h2><p>Press Ctrl+O in game.</p></div>
+    <div class="card s"><div class="num">2</div><div class="pic"><div class="tabs"><span>Main</span><span>Abilities</span><span>Combat</span><span class="on">Socials</span></div></div><h2>Socials tab</h2><p>Click the Socials tab.</p></div>
+    <div class="card s"><div class="num">3</div><div class="pic"><div class="btns"><i></i><i class="sel"></i><i></i><i></i><i></i><i></i></div></div><h2>Right-click</h2><p>Right-click an empty social button.</p></div>
+    <div class="card s"><div class="num">4</div><div class="pic"><div class="field"><small>Name</small><div>Inv</div><small>Line 1</small><div class="l1">/outputfile inventory</div></div></div><h2>Name it</h2><p>Type the command on line 1.</p></div>
+    <div class="card s"><div class="num">5</div><div class="pic"><div class="bar"><b>Inv</b><i></i><i></i></div></div><h2>Drag to hotbar</h2><p>Drop the social on a button.</p></div>
+  </div>
+  <div class="card" style="margin-top:22px;padding:16px 24px;font-size:18px;color:var(--text2)">
+    Repeat with <span class="mono" style="color:var(--halo)">/outputfile realestate</span> on a second social. Each character is then one or two clicks from a fresh file.
+  </div>
+</body></html>
+
+

@@ -1,0 +1,44 @@
+﻿<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="style.css">
+<style>
+  body { height: 540px; }
+  .cols { display: flex; gap: 28px; margin-top: 22px; }
+  .panel { flex: 1; padding: 22px 24px 24px; }
+  .panel h2 { font-size: 20px; font-weight: 600; margin-bottom: 4px; }
+  .panel p { color: var(--text2); font-size: 16px; margin-bottom: 16px; }
+  .f { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 8px; margin-bottom: 10px;
+       background: var(--raised); border: 1px solid var(--hairline); font-size: 16px; }
+  .f .n { white-space: nowrap; font-family: "Cascadia Mono", Consolas, monospace; flex: 1; font-size: 15px; }
+  .f .d { color: var(--text2); font-size: 15px; white-space: nowrap; }
+  .f svg { width: 20px; height: 20px; flex: none; }
+  .f.win { border: 2px solid var(--success); background: rgba(61,220,151,.10); }
+  .f.lose { opacity: .55; }
+  .tag { font-size: 14px; font-weight: 700; padding: 2px 10px; border-radius: 10px; white-space: nowrap; }
+  .tag.win { background: var(--success); color: #04130B; }
+  .tag.lose { border: 1px solid var(--hairline); color: var(--text2); }
+  .tag.pick { background: var(--primary); color: #fff; }
+  .down { text-align: center; color: var(--primary); margin: 4px 0 10px; } .down svg { width: 30px; height: 34px; }
+  .res { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 10px; background: var(--chip); border: 1.5px solid var(--primary); font-size: 17px; }
+  .res b { font-weight: 600; }
+</style></head><body>
+  <div class="kicker">Loading files</div>
+  <h1>Which file does the app use?</h1>
+  <div class="cols">
+    <div class="card panel">
+      <h2>Add Folder: the newest file wins</h2>
+      <p>If a character has several files, only the most recently saved one is loaded.</p>
+      <div class="f lose"><svg viewBox="0 0 24 24" fill="none" stroke="#B7C3D6" stroke-width="2"><path d="M6 2h8l5 5v15H6z"/><path d="M14 2v5h5"/></svg><span class="n">Aldwyn_firiona-Inventory.txt</span><span class="d">saved Mar 2</span><span class="tag lose">older</span></div>
+      <div class="f win"><svg viewBox="0 0 24 24" fill="none" stroke="#3DDC97" stroke-width="2"><path d="M6 2h8l5 5v15H6z"/><path d="M14 2v5h5"/></svg><span class="n">Aldwyn_firiona-Inventory.txt</span><span class="d">saved Mar 9</span><span class="tag win">newest</span></div>
+      <div class="down"><svg viewBox="0 0 30 34"><path d="M15 3v24M5 18l10 12 10-12" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="res"><b>Aldwyn</b> uses the Mar 9 file</div>
+    </div>
+    <div class="card panel">
+      <h2>Add Files: your pick always wins</h2>
+      <p>A file you choose by hand replaces what is loaded, even if it is older.</p>
+      <div class="f"><svg viewBox="0 0 24 24" fill="none" stroke="#B7C3D6" stroke-width="2"><path d="M6 2h8l5 5v15H6z"/><path d="M14 2v5h5"/></svg><span class="n">Aldwyn_firiona-Inventory.txt</span><span class="d">saved Mar 9</span><span class="tag lose">loaded</span></div>
+      <div class="f win"><svg viewBox="0 0 24 24" fill="none" stroke="#3DDC97" stroke-width="2"><path d="M6 2h8l5 5v15H6z"/><path d="M14 2v5h5"/></svg><span class="n">Aldwyn_firiona-Inventory.txt</span><span class="d">saved Mar 2</span><span class="tag pick">your pick</span></div>
+      <div class="down"><svg viewBox="0 0 30 34"><path d="M15 3v24M5 18l10 12 10-12" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="res"><b>Aldwyn</b> now uses the Mar 2 file</div>
+    </div>
+  </div>
+</body></html>
+
