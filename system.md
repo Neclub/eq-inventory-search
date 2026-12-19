@@ -1,4 +1,4 @@
-# EQ Offline Inventory Search — System Vision
+# EQ Inventory Search — System Vision
 
 This is the living reference for the app. Read it before changing the parser,
 the screen, or the themes. If the vision changes, update this file in the same change.
@@ -44,6 +44,8 @@ Only the root of the chosen folder, never subfolders:
   A hand-picked file always replaces what is loaded for that character, even if it is older.
 - The loaded file list, unchecked characters, last folder, and theme are saved (QSettings INI)
   and restored on the next launch. Missing files are skipped and counted in the status strip.
+  Up to 3.1.1 the app was named "EQ Offline Inventory Search"; on first launch its old settings file
+  (`EQOfflineInventory`) is copied to the new one (`EQInventory`) if the new one does not exist yet.
 - The folder picker starts in the last folder, or the default Daybreak EverQuest folder if it exists.
 
 ## What a dump contains
@@ -98,7 +100,7 @@ Click the ID, double-click a row, press Enter on a selected row, or use the **In
 This is the app's only network use besides the item links and the online guide link. It talks to GitHub and nothing else.
 
 - About 1.5 seconds after the window opens, the app makes **one quiet request** to
-  `https://api.github.com/repos/Neclub/eq-offline-inventory-search/releases/latest` (class `UpdateChecker`,
+  `https://api.github.com/repos/Neclub/eq-inventory-search/releases/latest` (class `UpdateChecker`,
   Qt Network, on the GUI thread's event loop, 15-second timeout). It never blocks the window.
 - Offline, rate-limited, a bad answer, or no newer version: **nothing is shown**. Capture mode
   (`EQ_CAPTURE`) never checks on its own.
@@ -107,8 +109,8 @@ This is the app's only network use besides the item links and the online guide l
 - When one exists, a card over the dim scrim (`UpdateDialog.qml`) says which version is ready and asks
   **Download and install** or **Not now**. Not now just closes it; it asks again on the next launch.
   **What's new** opens the release page in the browser.
-- Download and install fetches the release's `.msi` into `%TEMP%\EQOfflineInventory-update\` with a progress
-  bar and a Cancel button. Only an `https://github.com/Neclub/eq-offline-inventory-search/releases/download/...`
+- Download and install fetches the release's `.msi` into `%TEMP%\EQInventory-update\` with a progress
+  bar and a Cancel button. Only an `https://github.com/Neclub/eq-inventory-search/releases/download/...`
   installer is ever accepted. The file must match GitHub's published SHA-256 (and size); otherwise it is
   deleted and the dialog says so. Nothing is run without the user clicking Download and install.
 - Then the app closes and a small hidden script runs Windows Installer with a progress-only window
@@ -118,7 +120,7 @@ This is the app's only network use besides the item links and the online guide l
 - **Help → Check for updates** runs the same check on demand and also reports "You're up to date" or the
   problem. The dialog is blocked from closing (Esc, outside click) while a download is running; Cancel stops it.
 - To ship an update: raise the version in `CMakeLists.txt`, run `build.bat`, create a GitHub release tagged
-  `v{version}`, and attach `dist\EQOfflineInventory-Setup-{version}.msi`. A release without an `.msi` asset is
+  `v{version}`, and attach `dist\EQInventory-Setup-{version}.msi`. A release without an `.msi` asset is
   treated as "no update".
 - Dev only: `EQ_UPDATE_TEST_VERSION=2.0.0` makes the app believe it is an older version, so the prompt can be
   tried against the real latest release.
@@ -155,9 +157,9 @@ These are not optional.
 - Status strip: "7 files loaded · 3,861 results" with a green dot when healthy, amber when files were skipped
   or unreadable lines were ignored (both counts are spelled out in the text).
 - Help (How to use, Themes, Check for updates, About) are custom cards over a dim scrim. The card body scrolls on short windows.
-- **Help → Online guide (wiki)** opens `https://github.com/Neclub/eq-offline-inventory-search/wiki` in the
+- **Help → Online guide (wiki)** opens `https://github.com/Neclub/eq-inventory-search/wiki` in the
   browser. The wiki's source pages live in `wiki/` in this repo; when app behavior changes, update the
-  matching wiki page and push it to the GitHub wiki repo (`eq-offline-inventory-search.wiki.git`).
+  matching wiki page and push it to the GitHub wiki repo (`eq-inventory-search.wiki.git`).
   The wiki's pictures are in `wiki/images/` (push that folder too). `tools/wiki_images/` remakes them:
   `capture_screens.ps1` takes real-app screenshots of made-up characters (capture mode, never real inventories),
   and `render_illustrations.ps1` draws the diagrams from the HTML in `tools/wiki_images/illustrations/`
@@ -208,10 +210,10 @@ build.bat test     :: same, then run the parser tests
 run_gui.bat        :: build, then run the staged app without installing
 ```
 
-- The final product is one Windows Installer package: `dist\EQOfflineInventory-Setup-{version}.msi`
+- The final product is one Windows Installer package: `dist\EQInventory-Setup-{version}.msi`
   (version from `project()` in `CMakeLists.txt`). `dist\` is wiped and holds only that file.
-- The installer (`installer\EQOfflineInventory.wxs`, WiX v5) is **per-user, no admin prompt**: it installs
-  to `%LOCALAPPDATA%\Programs\EQ Offline Inventory Search`, adds a Start Menu shortcut (desktop shortcut
+- The installer (`installer\EQInventory.wxs`, WiX v5) is **per-user, no admin prompt**: it installs
+  to `%LOCALAPPDATA%\Programs\EQ Inventory Search`, adds a Start Menu shortcut (desktop shortcut
   optional, off by default), and registers in **Settings → Apps**. It uses pure Windows Installer UI
   tables and `mszip` compression (no `.exe` stub or custom-action DLLs) to avoid antivirus false positives.
   Keep its `UpgradeCode` unchanged so upgrades work.

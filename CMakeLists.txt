@@ -4,7 +4,7 @@ cmake_minimum_required(VERSION 3.22)
 # path contains spaces; the .rc file has no includes worth tracking.
 set(CMAKE_NINJA_CMCLDEPS_RC OFF)
 
-project(EQOfflineInventory VERSION 3.1.1 LANGUAGES CXX)
+project(EQInventory VERSION 3.1.2 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -33,7 +33,7 @@ target_link_libraries(inventory_core PUBLIC Qt6::Core)
 option(EQ_BUILD_APP "Build the desktop app (off builds only the parser and tests)" ON)
 
 if(EQ_BUILD_APP)
-qt_add_executable(EQOfflineInventory WIN32
+qt_add_executable(EQInventory WIN32
     src/main.cpp
     src/InventoryStore.h
     src/InventoryStore.cpp
@@ -83,7 +83,7 @@ foreach(_qml IN LISTS EQ_QML_FILES)
 endforeach()
 set_source_files_properties(qml/Theme.qml PROPERTIES QT_QML_SINGLETON_TYPE TRUE)
 
-qt_add_qml_module(EQOfflineInventory
+qt_add_qml_module(EQInventory
     URI EQInventory
     VERSION 1.0
     QML_FILES ${EQ_QML_FILES}
@@ -92,7 +92,7 @@ qt_add_qml_module(EQOfflineInventory
         assets/icon-48.png
 )
 
-target_link_libraries(EQOfflineInventory PRIVATE
+target_link_libraries(EQInventory PRIVATE
     inventory_core
     Qt6::Gui
     Qt6::Qml
@@ -102,10 +102,10 @@ target_link_libraries(EQOfflineInventory PRIVATE
     Qt6::Network
 )
 
-set_target_properties(EQOfflineInventory PROPERTIES
-    OUTPUT_NAME "EQOfflineInventory"
+set_target_properties(EQInventory PROPERTIES
+    OUTPUT_NAME "EQInventory"
 )
-target_compile_definitions(EQOfflineInventory PRIVATE PROJECT_VERSION="${PROJECT_VERSION}")
+target_compile_definitions(EQInventory PRIVATE PROJECT_VERSION="${PROJECT_VERSION}")
 
 # build/app/ holds everything the installed app needs: the exe, the Qt runtime, and the MSVC runtime DLLs.
 # The MSVC DLLs ship app-local (not vc_redist) so the per-user installer never needs admin rights.
@@ -121,14 +121,14 @@ set(EQ_STAGE_DIR "${CMAKE_CURRENT_BINARY_DIR}/app")
 add_custom_target(stage_app ALL
     COMMAND "${CMAKE_COMMAND}" -E rm -rf "${EQ_STAGE_DIR}"
     COMMAND "${CMAKE_COMMAND}" -E make_directory "${EQ_STAGE_DIR}"
-    COMMAND "${CMAKE_COMMAND}" -E copy "$<TARGET_FILE:EQOfflineInventory>" "${EQ_STAGE_DIR}"
+    COMMAND "${CMAKE_COMMAND}" -E copy "$<TARGET_FILE:EQInventory>" "${EQ_STAGE_DIR}"
     COMMAND "${WINDEPLOYQT}" --qmldir "${CMAKE_CURRENT_SOURCE_DIR}/qml"
             --no-translations --no-system-d3d-compiler --no-opengl-sw --no-compiler-runtime
-            "${EQ_STAGE_DIR}/EQOfflineInventory.exe"
+            "${EQ_STAGE_DIR}/EQInventory.exe"
     COMMAND "${CMAKE_COMMAND}" -E copy ${CMAKE_INSTALL_SYSTEM_RUNTIME_LIBS} "${EQ_STAGE_DIR}"
     COMMENT "Staging the app into build/app/"
     VERBATIM)
-add_dependencies(stage_app EQOfflineInventory)
+add_dependencies(stage_app EQInventory)
 
 # dist/ holds only the finished Windows Installer (.msi), built by WiX Toolset v5 from build/app/.
 # An .msi avoids unsigned PE installer-stub heuristics (Inno Setup / LZMA overlays).
@@ -147,8 +147,8 @@ add_custom_target(installer ALL
             -d "AppVersion=${PROJECT_VERSION}"
             -d "StageDir=${_stage_native}"
             -d "RootDir=${_root_native}"
-            "${CMAKE_CURRENT_SOURCE_DIR}/installer/EQOfflineInventory.wxs"
-            -o "${_dist_native}\\EQOfflineInventory-Setup-${PROJECT_VERSION}.msi"
+            "${CMAKE_CURRENT_SOURCE_DIR}/installer/EQInventory.wxs"
+            -o "${_dist_native}\\EQInventory-Setup-${PROJECT_VERSION}.msi"
     COMMENT "Building the MSI installer into dist/"
     VERBATIM)
 add_dependencies(installer stage_app)

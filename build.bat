@@ -1,5 +1,5 @@
 @echo off
-rem Configure and build EQ Offline Inventory Search (Release) with Visual Studio 2022.
+rem Configure and build EQ Inventory Search (Release) with Visual Studio 2022.
 rem Usage: build.bat            builds the app and tests
 rem        build.bat test       builds, then runs the parser tests
 setlocal

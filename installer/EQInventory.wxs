@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
-  WiX v5 Windows Installer (.msi) definition for EQ Offline Inventory Search.
-  - Per-user install (no UAC admin prompt) into %LOCALAPPDATA%\Programs\EQ Offline Inventory Search.
+  WiX v5 Windows Installer (.msi) definition for EQ Inventory Search.
+  - Per-user install (no UAC admin prompt) into %LOCALAPPDATA%\Programs\EQ Inventory Search.
   - Uses standard MSZIP cabinet compression and pure Windows Installer UI tables
     (zero custom-action DLLs or PE wrapper stubs) to avoid antivirus ML false positives.
 -->
 <Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
-  <Package Name="EQ Offline Inventory Search"
-           Manufacturer="EQOfflineInventory"
+  <Package Name="EQ Inventory Search"
+           Manufacturer="EQInventory"
            Version="$(AppVersion)"
            UpgradeCode="F7E8DE00-5989-4D01-B829-F178DC00A283"
            Scope="perUserOrMachine"
@@ -16,8 +16,8 @@
            InstallerVersion="500"
            Compressed="yes">
 
-    <SummaryInformation Description="EQ Offline Inventory Search Installer"
-                        Manufacturer="EQOfflineInventory" />
+    <SummaryInformation Description="EQ Inventory Search Installer"
+                        Manufacturer="EQInventory" />
 
     <MajorUpgrade DowngradeErrorMessage="A newer version of [ProductName] is already installed." />
 
@@ -28,29 +28,29 @@
     <Property Id="ARPNOMODIFY" Value="1" />
 
     <StandardDirectory Id="ProgramFiles64Folder">
-      <Directory Id="INSTALLFOLDER" Name="EQ Offline Inventory Search" />
+      <Directory Id="INSTALLFOLDER" Name="EQ Inventory Search" />
     </StandardDirectory>
     <StandardDirectory Id="ProgramMenuFolder" />
     <StandardDirectory Id="DesktopFolder" />
 
-    <Feature Id="MainFeature" Title="EQ Offline Inventory Search" Level="1">
+    <Feature Id="MainFeature" Title="EQ Inventory Search" Level="1">
       <Component Id="MainExecutable" Directory="INSTALLFOLDER">
-        <File Id="MainExe" Source="$(StageDir)\EQOfflineInventory.exe" KeyPath="yes" />
+        <File Id="MainExe" Source="$(StageDir)\EQInventory.exe" KeyPath="yes" />
       </Component>
 
       <Files Directory="INSTALLFOLDER" Include="$(StageDir)\**">
-        <Exclude Files="$(StageDir)\EQOfflineInventory.exe" />
+        <Exclude Files="$(StageDir)\EQInventory.exe" />
       </Files>
 
       <Component Id="StartMenuShortcut" Directory="ProgramMenuFolder">
         <Shortcut Id="AppStartMenuShortcut"
-                  Name="EQ Offline Inventory Search"
-                  Description="Search EverQuest character inventory dumps offline"
+                  Name="EQ Inventory Search"
+                  Description="Search EverQuest character inventory dumps"
                   Target="[#MainExe]"
                   WorkingDirectory="INSTALLFOLDER"
                   Icon="AppIcon.ico" />
         <RegistryValue Root="HKCU"
-                       Key="Software\EQOfflineInventory\Installer"
+                       Key="Software\EQInventory\Installer"
                        Name="StartMenuShortcut"
                        Type="integer"
                        Value="1"
@@ -61,13 +61,13 @@
                  Directory="DesktopFolder"
                  Condition="INSTALLDESKTOPSHORTCUT = 1">
         <Shortcut Id="AppDesktopShortcut"
-                  Name="EQ Offline Inventory Search"
-                  Description="Search EverQuest character inventory dumps offline"
+                  Name="EQ Inventory Search"
+                  Description="Search EverQuest character inventory dumps"
                   Target="[#MainExe]"
                   WorkingDirectory="INSTALLFOLDER"
                   Icon="AppIcon.ico" />
         <RegistryValue Root="HKCU"
-                       Key="Software\EQOfflineInventory\Installer"
+                       Key="Software\EQInventory\Installer"
                        Name="DesktopShortcut"
                        Type="integer"
                        Value="1"

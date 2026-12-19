@@ -14,7 +14,7 @@
 namespace {
 
 const QUrl kLatestReleaseUrl(
-    QStringLiteral("https://api.github.com/repos/Neclub/eq-offline-inventory-search/releases/latest"));
+    QStringLiteral("https://api.github.com/repos/Neclub/eq-inventory-search/releases/latest"));
 
 constexpr int kCheckTimeoutMs = 15000;
 constexpr int kDownloadStallMs = 30000;
@@ -22,12 +22,12 @@ constexpr int kDownloadStallMs = 30000;
 // Everything the update downloads goes in here; it is cleared on the next launch.
 QString downloadFolder()
 {
-    return QDir(QDir::tempPath()).filePath(QStringLiteral("EQOfflineInventory-update"));
+    return QDir(QDir::tempPath()).filePath(QStringLiteral("EQInventory-update"));
 }
 
 QByteArray userAgent(const QString &version)
 {
-    return "EQOfflineInventory/" + version.toUtf8();
+    return "EQInventory/" + version.toUtf8();
 }
 
 } // namespace
@@ -125,7 +125,7 @@ void UpdateChecker::downloadAndInstall()
         return;
     }
     download_.setFileName(QDir(folder).filePath(
-        QStringLiteral("EQOfflineInventory-Setup-%1.msi").arg(release_->version)));
+        QStringLiteral("EQInventory-Setup-%1.msi").arg(release_->version)));
     if (!download_.open(QIODevice::WriteOnly)) {
         setState(QStringLiteral("failed"), QStringLiteral("Could not save the download to your temporary folder."));
         return;
@@ -232,7 +232,7 @@ void UpdateChecker::launchInstaller(const QString &msiPath)
     const QString msi = QDir::toNativeSeparators(msiPath);
 
     // The installer keeps a desktop shortcut only when told to, so pass on the user's earlier choice.
-    const QSettings installerKey(QStringLiteral("HKEY_CURRENT_USER\\Software\\EQOfflineInventory\\Installer"),
+    const QSettings installerKey(QStringLiteral("HKEY_CURRENT_USER\\Software\\EQInventory\\Installer"),
                                  QSettings::NativeFormat);
     const QString desktop = installerKey.value(QStringLiteral("DesktopShortcut")).toInt() == 1
         ? QStringLiteral(" INSTALLDESKTOPSHORTCUT=1") : QString();

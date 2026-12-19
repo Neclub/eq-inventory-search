@@ -1,8 +1,8 @@
-﻿# Takes the real-app screenshots for the wiki using the app's built-in capture mode (EQ_CAPTURE).
+# Takes the real-app screenshots for the wiki using the app's built-in capture mode (EQ_CAPTURE).
 # Needs a built app (build.bat) and the made-up sample files from make_sample_files.ps1.
 # Usage: powershell -File tools\wiki_images\capture_screens.ps1
 $root = Resolve-Path "$PSScriptRoot\..\.."
-$exe = Join-Path $root 'build\app\EQOfflineInventory.exe'
+$exe = Join-Path $root 'build\app\EQInventory.exe'
 $out = Join-Path $root 'wiki\images'
 $sample = "$env:TEMP\eq_wiki_sample"
 

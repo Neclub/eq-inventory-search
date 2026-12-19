@@ -1,12 +1,12 @@
 # Installing
 
-1. Open the [latest release](https://github.com/Neclub/eq-offline-inventory-search/releases/latest).
-2. Download `EQOfflineInventory-Setup-{version}.msi`.
+1. Open the [latest release](https://github.com/Neclub/eq-inventory-search/releases/latest).
+2. Download `EQInventory-Setup-{version}.msi`.
 3. Double-click it. It installs for your Windows user only, so there is **no admin prompt**.
 
 The installer:
 
-- puts the app in `%LOCALAPPDATA%\Programs\EQ Offline Inventory Search`,
+- puts the app in `%LOCALAPPDATA%\Programs\EQ Inventory Search`,
 - adds a **Start Menu** shortcut (a desktop shortcut is optional and off by default),
 - registers the app in Windows **Settings → Apps**, where you can remove it.
 

@@ -27,5 +27,5 @@ what went wrong.
 ## Install by hand
 
 Download the `.msi` from the
-[latest release](https://github.com/Neclub/eq-offline-inventory-search/releases/latest) and run it.
+[latest release](https://github.com/Neclub/eq-inventory-search/releases/latest) and run it.
 See [Installing](Installing).

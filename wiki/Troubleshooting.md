@@ -38,10 +38,10 @@ The installer is not code-signed. Click **More info**, then **Run anyway**.
 ## The update failed
 
 The app opens again on the old version. Try **Help → Check for updates** later, or download the
-`.msi` from the [latest release](https://github.com/Neclub/eq-offline-inventory-search/releases/latest)
+`.msi` from the [latest release](https://github.com/Neclub/eq-inventory-search/releases/latest)
 and run it.
 
 ## Still stuck?
 
-Open an [issue on GitHub](https://github.com/Neclub/eq-offline-inventory-search/issues) with what you
+Open an [issue on GitHub](https://github.com/Neclub/eq-inventory-search/issues) with what you
 tried and what you saw. Please do not attach your inventory files unless you are happy for them to be public.

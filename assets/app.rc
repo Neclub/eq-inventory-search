@@ -15,13 +15,13 @@ BEGIN
     BEGIN
         BLOCK "040904B0"
         BEGIN
-            VALUE "CompanyName", "EQOfflineInventory"
-            VALUE "FileDescription", "EQ Offline Inventory Search"
+            VALUE "CompanyName", "EQInventory"
+            VALUE "FileDescription", "EQ Inventory Search"
             VALUE "FileVersion", "3.1.0.0"
-            VALUE "InternalName", "EQOfflineInventory"
-            VALUE "LegalCopyright", "Copyright (C) 2026 EQOfflineInventory"
-            VALUE "OriginalFilename", "EQOfflineInventory.exe"
-            VALUE "ProductName", "EQ Offline Inventory Search"
+            VALUE "InternalName", "EQInventory"
+            VALUE "LegalCopyright", "Copyright (C) 2026 EQInventory"
+            VALUE "OriginalFilename", "EQInventory.exe"
+            VALUE "ProductName", "EQ Inventory Search"
             VALUE "ProductVersion", "3.1.0.0"
         END
     END

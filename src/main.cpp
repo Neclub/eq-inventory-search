@@ -91,9 +91,9 @@ int main(int argc, char *argv[])
 {
     QGuiApplication::setHighDpiScaleFactorRoundingPolicy(Qt::HighDpiScaleFactorRoundingPolicy::PassThrough);
     QGuiApplication app(argc, argv);
-    QGuiApplication::setApplicationName(QStringLiteral("EQ Offline Inventory Search"));
-    QGuiApplication::setOrganizationName(captureRequested() ? QStringLiteral("EQOfflineInventory-Capture")
-                                                            : QStringLiteral("EQOfflineInventory"));
+    QGuiApplication::setApplicationName(QStringLiteral("EQ Inventory Search"));
+    QGuiApplication::setOrganizationName(captureRequested() ? QStringLiteral("EQInventory-Capture")
+                                                            : QStringLiteral("EQInventory"));
     QGuiApplication::setApplicationVersion(QStringLiteral(PROJECT_VERSION));
     QGuiApplication::setWindowIcon(QIcon(QStringLiteral(":/qt/qml/EQInventory/assets/icon-256.png")));
 

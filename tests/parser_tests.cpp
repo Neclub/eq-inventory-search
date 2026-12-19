@@ -261,20 +261,20 @@ private slots:
     {
         const QByteArray good = json(
             "{'tag_name': 'v3.1.0', 'draft': false, 'prerelease': false,"
-            " 'html_url': 'https://github.com/Neclub/eq-offline-inventory-search/releases/tag/v3.1.0',"
+            " 'html_url': 'https://github.com/Neclub/eq-inventory-search/releases/tag/v3.1.0',"
             " 'assets': ["
             "  {'name': 'notes.txt', 'size': 5,"
-            "   'browser_download_url': 'https://github.com/Neclub/eq-offline-inventory-search/releases/download/v3.1.0/notes.txt'},"
-            "  {'name': 'EQOfflineInventory-Setup-3.1.0.msi', 'size': 1234,"
+            "   'browser_download_url': 'https://github.com/Neclub/eq-inventory-search/releases/download/v3.1.0/notes.txt'},"
+            "  {'name': 'EQInventory-Setup-3.1.0.msi', 'size': 1234,"
             "   'digest': 'sha256:ABCDEF0123',"
-            "   'browser_download_url': 'https://github.com/Neclub/eq-offline-inventory-search/releases/download/v3.1.0/EQOfflineInventory-Setup-3.1.0.msi'}"
+            "   'browser_download_url': 'https://github.com/Neclub/eq-inventory-search/releases/download/v3.1.0/EQInventory-Setup-3.1.0.msi'}"
             "]}");
         const auto info = parseLatestRelease(good);
         QVERIFY(info);
         QCOMPARE(info->version, QStringLiteral("3.1.0"));
         QCOMPARE(info->size, qint64(1234));
         QCOMPARE(info->sha256, QStringLiteral("abcdef0123"));
-        QVERIFY(info->installerUrl.toString().endsWith(QStringLiteral("EQOfflineInventory-Setup-3.1.0.msi")));
+        QVERIFY(info->installerUrl.toString().endsWith(QStringLiteral("EQInventory-Setup-3.1.0.msi")));
         QVERIFY(info->pageUrl.isValid());
 
         // No digest from GitHub: still usable, just unchecked.
@@ -299,10 +299,10 @@ private slots:
 
     void onlyOwnReleasesAreTrusted()
     {
-        const QString base = QStringLiteral("https://github.com/Neclub/eq-offline-inventory-search/releases/download/");
+        const QString base = QStringLiteral("https://github.com/Neclub/eq-inventory-search/releases/download/");
         QVERIFY(isTrustedInstallerUrl(QUrl(base + QStringLiteral("v3.1.0/Setup.msi"))));
-        QVERIFY(!isTrustedInstallerUrl(QUrl(QStringLiteral("http://github.com/Neclub/eq-offline-inventory-search/releases/download/v3.1.0/Setup.msi"))));
-        QVERIFY(!isTrustedInstallerUrl(QUrl(QStringLiteral("https://evil.example/Neclub/eq-offline-inventory-search/releases/download/v3.1.0/Setup.msi"))));
+        QVERIFY(!isTrustedInstallerUrl(QUrl(QStringLiteral("http://github.com/Neclub/eq-inventory-search/releases/download/v3.1.0/Setup.msi"))));
+        QVERIFY(!isTrustedInstallerUrl(QUrl(QStringLiteral("https://evil.example/Neclub/eq-inventory-search/releases/download/v3.1.0/Setup.msi"))));
         QVERIFY(!isTrustedInstallerUrl(QUrl(QStringLiteral("https://github.com/Someone/else/releases/download/v1/Setup.msi"))));
         QVERIFY(!isTrustedInstallerUrl(QUrl()));
 

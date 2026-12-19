@@ -7,7 +7,7 @@ import EQInventory.Backend
 Menu {
     id: menu
 
-    readonly property string wikiUrl: "https://github.com/Neclub/eq-offline-inventory-search/wiki"
+    readonly property string wikiUrl: "https://github.com/Neclub/eq-inventory-search/wiki"
 
     signal howToUseRequested()
     signal aboutRequested()

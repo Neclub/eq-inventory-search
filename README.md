@@ -1,4 +1,4 @@
-# EQ Offline Inventory Search
+# EQ Inventory Search
 
 Search every character's EverQuest inventory without logging each one in.
 Load your EverQuest folder, type part of an item name, and see who has it and where.
@@ -32,4 +32,4 @@ whether to download and install it. If you are offline or up to date, nothing is
 ## Help
 
 **Help → How to use** explains how to get your files out of EverQuest. The full user guide is the
-[wiki](https://github.com/Neclub/eq-offline-inventory-search/wiki).
+[wiki](https://github.com/Neclub/eq-inventory-search/wiki).

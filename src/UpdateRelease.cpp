@@ -36,7 +36,7 @@ bool isTrustedInstallerUrl(const QUrl &url)
 {
     return url.isValid() && url.scheme() == QLatin1String("https")
         && url.host() == QLatin1String("github.com")
-        && url.path().startsWith(QLatin1String("/Neclub/eq-offline-inventory-search/releases/download/"));
+        && url.path().startsWith(QLatin1String("/Neclub/eq-inventory-search/releases/download/"));
 }
 
 std::optional<ReleaseInfo> parseLatestRelease(const QByteArray &json)

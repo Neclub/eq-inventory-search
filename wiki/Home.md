@@ -1,6 +1,6 @@
-![EQ Offline Inventory Search](images/home-banner.png)
+![EQ Inventory Search](images/home-banner.png)
 
-# EQ Offline Inventory Search
+# EQ Inventory Search
 
 Search every character's EverQuest inventory without logging each one in.
 

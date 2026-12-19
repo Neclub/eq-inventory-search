@@ -12,7 +12,7 @@ ApplicationWindow {
     minimumWidth: 1080
     minimumHeight: 660
     visible: true
-    title: "EQ Offline Inventory Search v" + Store.version
+    title: "EQ Inventory Search v" + Store.version
     color: Theme.canvasBottom
 
     font.pixelSize: Theme.fontBody
@@ -255,7 +255,7 @@ ApplicationWindow {
                 spacing: 4
                 Layout.fillWidth: true
                 Text {
-                    text: "EQ Offline Inventory Search"
+                    text: "EQ Inventory Search"
                     color: Theme.text
                     font.pixelSize: Theme.fontHeading
                     font.weight: Theme.weightStrong

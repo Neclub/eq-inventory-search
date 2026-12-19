@@ -5,7 +5,7 @@ rem        run_gui.bat nobuild   skip the build and start the existing exe
 setlocal
 
 set "ROOT=%~dp0"
-set "EXE=%ROOT%build\app\EQOfflineInventory.exe"
+set "EXE=%ROOT%build\app\EQInventory.exe"
 
 if /i not "%~1"=="nobuild" (
     call "%ROOT%build.bat" || (
@@ -22,6 +22,6 @@ if not exist "%EXE%" (
     exit /b 1
 )
 
-echo Starting EQ Offline Inventory Search...
+echo Starting EQ Inventory Search...
 start "" "%EXE%"
 endlocal

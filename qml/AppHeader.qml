@@ -62,7 +62,7 @@ RowLayout {
         RowLayout {
             spacing: 10
             Text {
-                text: "EQ Offline Inventory Search"
+                text: "EQ Inventory Search"
                 color: Theme.text
                 font.pixelSize: Theme.fontTitle
                 font.weight: Theme.weightStrong
@@ -85,7 +85,7 @@ RowLayout {
             }
         }
         Text {
-            text: "Search offline inventory log files"
+            text: "Search inventory log files"
             color: Theme.textSecondary
             font.pixelSize: Theme.fontBody - 1
         }

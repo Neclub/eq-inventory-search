@@ -5,6 +5,7 @@
 #include <QCoreApplication>
 #include <QDesktopServices>
 #include <QDir>
+#include <QFile>
 #include <QFileInfo>
 #include <QClipboard>
 #include <QGuiApplication>
@@ -141,7 +142,22 @@ InventoryStore::LoadBatch loadPaths(const QStringList &paths)
 QSettings appSettings()
 {
     return QSettings(QSettings::IniFormat, QSettings::UserScope,
-                     QCoreApplication::organizationName(), QStringLiteral("EQOfflineInventory"));
+                     QCoreApplication::organizationName(), QStringLiteral("EQInventory"));
+}
+
+// Up to 3.1.1 the app was "EQ Offline Inventory Search" and saved its settings under that name.
+// Copy them across once so an upgrade keeps the loaded files, hidden characters, and theme.
+void migrateOldSettings()
+{
+    const QString newFile = appSettings().fileName();
+    const QString oldOrganization =
+        QCoreApplication::organizationName().replace(QLatin1String("EQInventory"), QLatin1String("EQOfflineInventory"));
+    const QString oldFile = QSettings(QSettings::IniFormat, QSettings::UserScope, oldOrganization,
+                                      QStringLiteral("EQOfflineInventory")).fileName();
+    if (QFileInfo::exists(newFile) || !QFileInfo::exists(oldFile))
+        return;
+    QDir().mkpath(QFileInfo(newFile).absolutePath());
+    QFile::copy(oldFile, newFile);
 }
 
 } // namespace
@@ -158,6 +174,7 @@ InventoryStore::InventoryStore(QObject *parent)
     nameDebounce_.setInterval(120);
     connect(&nameDebounce_, &QTimer::timeout, this, &InventoryStore::refresh);
 
+    migrateOldSettings();
     QSettings settings = appSettings();
     theme_ = settings.value(QStringLiteral("ui/theme"), kDefaultTheme).toString();
     rosterCollapsed_ = settings.value(QStringLiteral("ui/rosterCollapsed"), false).toBool();
