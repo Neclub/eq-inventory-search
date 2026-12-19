@@ -3,12 +3,13 @@ import QtQuick.Controls.Basic
 import QtQuick.Layouts
 import EQInventory.Backend
 
-// Help menu: How to use, Themes (with swatches), About.
+// Help menu: How to use, Themes (with swatches), Check for updates, About.
 Menu {
     id: menu
 
     signal howToUseRequested()
     signal aboutRequested()
+    signal updateCheckRequested()
 
     padding: 6
     implicitWidth: 260
@@ -95,6 +96,12 @@ Menu {
             onObjectAdded: (index, object) => themeMenu.insertItem(index, object)
             onObjectRemoved: (index, object) => themeMenu.removeItem(object)
         }
+    }
+
+    AppMenuItem {
+        text: "Check for updates"
+        iconName: "download"
+        onTriggered: menu.updateCheckRequested()
     }
 
     AppMenuItem {

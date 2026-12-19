@@ -1,4 +1,5 @@
 #include "InventoryStore.h"
+#include "UpdateChecker.h"
 
 #include <QFont>
 #include <QFontDatabase>
@@ -24,10 +25,13 @@ namespace {
 //   EQ_CAPTURE_MENU=1         open Help > Themes
 //   EQ_CAPTURE_PICKER=1       open the header theme dropdown
 //   EQ_CAPTURE_COPY=text      copy text as if an item name was clicked
+//   EQ_CAPTURE_UPDATE=1       open the update dialog (it checks GitHub; combine with EQ_UPDATE_TEST_VERSION)
 // Uses its own settings file so the real session and theme are never touched.
+// EQ_UPDATE_TEST_VERSION=1.0.0 makes the update check believe this is an older version.
+// Capture mode never checks for updates on its own.
 bool captureRequested() { return qEnvironmentVariableIsSet("EQ_CAPTURE"); }
 
-void runCapture(InventoryStore &store, QQmlApplicationEngine &engine)
+void runCapture(InventoryStore &store, UpdateChecker &updater, QQmlApplicationEngine &engine)
 {
     auto *window = qobject_cast<QQuickWindow *>(engine.rootObjects().constFirst());
     const QString out = qEnvironmentVariable("EQ_CAPTURE");
@@ -42,7 +46,7 @@ void runCapture(InventoryStore &store, QQmlApplicationEngine &engine)
             QCoreApplication::quit();
         });
     };
-    const auto arrange = [&store, window, shoot] {
+    const auto arrange = [&store, &updater, window, shoot] {
         if (qEnvironmentVariableIsSet("EQ_CAPTURE_FILTER"))
             store.setNameFilter(qEnvironmentVariable("EQ_CAPTURE_FILTER"));
         if (qEnvironmentVariableIsSet("EQ_CAPTURE_ONLY"))
@@ -57,6 +61,12 @@ void runCapture(InventoryStore &store, QQmlApplicationEngine &engine)
             QMetaObject::invokeMethod(window, "showThemePicker");
         if (qEnvironmentVariableIsSet("EQ_CAPTURE_COPY"))
             store.copyText(qEnvironmentVariable("EQ_CAPTURE_COPY"));
+        if (qEnvironmentVariableIsSet("EQ_CAPTURE_UPDATE")) {
+            // Give the GitHub answer time to arrive before the picture is taken.
+            updater.checkForUpdates(true);
+            QTimer::singleShot(2500, window, shoot);
+            return;
+        }
         shoot();
     };
 
@@ -100,6 +110,8 @@ int main(int argc, char *argv[])
 
     InventoryStore store;
     qmlRegisterSingletonInstance("EQInventory.Backend", 1, 0, "Store", &store);
+    UpdateChecker updater;
+    qmlRegisterSingletonInstance("EQInventory.Backend", 1, 0, "Updater", &updater);
 
     QQmlApplicationEngine engine;
     QObject::connect(&engine, &QQmlApplicationEngine::objectCreationFailed, &app,
@@ -108,9 +120,12 @@ int main(int argc, char *argv[])
     if (engine.rootObjects().isEmpty())
         return 1;
 
-    if (captureRequested())
-        runCapture(store, engine);
-    else
+    if (captureRequested()) {
+        runCapture(store, updater, engine);
+    } else {
         store.restoreSession();
+        // Quiet check shortly after the window appears: it only speaks up when a newer version exists.
+        QTimer::singleShot(1500, &updater, [&updater] { updater.checkForUpdates(false); });
+    }
     return QGuiApplication::exec();
 }

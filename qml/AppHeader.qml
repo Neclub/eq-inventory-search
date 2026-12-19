@@ -10,6 +10,7 @@ RowLayout {
 
     signal howToUseRequested()
     signal aboutRequested()
+    signal updateCheckRequested()
 
     spacing: 16
 
@@ -109,6 +110,7 @@ RowLayout {
             id: helpMenu
             onHowToUseRequested: header.howToUseRequested()
             onAboutRequested: header.aboutRequested()
+            onUpdateCheckRequested: header.updateCheckRequested()
         }
     }
 }

@@ -18,7 +18,7 @@ build.bat
 ```
 
 Every build produces one Windows Installer package in the `dist` folder, for example
-`dist\EQOfflineInventory-Setup-3.0.0.msi`. It installs for your Windows user only
+`dist\EQOfflineInventory-Setup-3.1.0.msi`. It installs for your Windows user only
 (no admin prompt), adds a Start Menu shortcut (desktop shortcut optional), and can be removed from
 Windows **Settings → Apps**. `build.bat test` also runs the parser tests.
 
@@ -34,6 +34,16 @@ To try a build without installing it, run `run_gui.bat` (it starts `build\app\EQ
 5. Click an **Item Name** to copy it, then paste it into the in-game search.
 
 Pick from 10 color themes with the theme dropdown in the header (or **Help → Themes**).
+
+## Updates
+
+A moment after it opens, the app asks GitHub (once, quietly) whether a newer release exists. If one does,
+it asks whether to download and install it. Say yes and it downloads the `.msi`, checks it against
+GitHub's checksum, closes, upgrades in place, and opens again. Offline or no update: nothing is shown.
+**Help → Check for updates** runs the same check on demand.
+
+To publish an update: raise the version in `CMakeLists.txt`, run `build.bat`, then create a GitHub release
+tagged `v{version}` (for example `v3.1.0`) and attach `dist\EQOfflineInventory-Setup-{version}.msi`.
 
 ## Project vision
 

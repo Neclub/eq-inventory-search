@@ -4,12 +4,12 @@ cmake_minimum_required(VERSION 3.22)
 # path contains spaces; the .rc file has no includes worth tracking.
 set(CMAKE_NINJA_CMCLDEPS_RC OFF)
 
-project(EQOfflineInventory VERSION 3.0.0 LANGUAGES CXX)
+project(EQOfflineInventory VERSION 3.1.0 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-find_package(Qt6 6.5 REQUIRED COMPONENTS Core Gui Qml Quick QuickControls2 Concurrent Svg Test)
+find_package(Qt6 6.5 REQUIRED COMPONENTS Core Gui Qml Quick QuickControls2 Concurrent Network Svg Test)
 
 qt_standard_project_setup(REQUIRES 6.5)
 
@@ -24,6 +24,8 @@ add_library(inventory_core STATIC
     src/InventoryTypes.h
     src/InventoryParser.h
     src/InventoryParser.cpp
+    src/UpdateRelease.h
+    src/UpdateRelease.cpp
 )
 target_include_directories(inventory_core PUBLIC src)
 target_link_libraries(inventory_core PUBLIC Qt6::Core)
@@ -39,6 +41,8 @@ qt_add_executable(EQOfflineInventory WIN32
     src/ResultsModel.cpp
     src/RosterModel.h
     src/RosterModel.cpp
+    src/UpdateChecker.h
+    src/UpdateChecker.cpp
     assets/app.rc
 )
 
@@ -68,6 +72,7 @@ set(EQ_QML_FILES
     qml/DialogCard.qml
     qml/StatusStrip.qml
     qml/ChestMark.qml
+    qml/UpdateDialog.qml
 )
 
 # Place every QML file at the module root next to its qmldir, so the Theme
@@ -94,6 +99,7 @@ target_link_libraries(EQOfflineInventory PRIVATE
     Qt6::Quick
     Qt6::QuickControls2
     Qt6::Concurrent
+    Qt6::Network
 )
 
 set_target_properties(EQOfflineInventory PROPERTIES

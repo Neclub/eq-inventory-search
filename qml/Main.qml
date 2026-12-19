@@ -41,6 +41,7 @@ ApplicationWindow {
             Layout.fillWidth: true
             onHowToUseRequested: helpDialog.open()
             onAboutRequested: aboutDialog.open()
+            onUpdateCheckRequested: Updater.checkForUpdates(true)
         }
 
         RowLayout {
@@ -227,6 +228,15 @@ ApplicationWindow {
         }
     }
 
+    UpdateDialog {
+        id: updateDialog
+    }
+
+    Connections {
+        target: Updater
+        function onDialogRequested() { updateDialog.open() }
+    }
+
     DialogCard {
         id: aboutDialog
         title: "About"
@@ -256,7 +266,7 @@ ApplicationWindow {
                     font.pixelSize: Theme.fontBody
                 }
                 Text {
-                    text: "Search every character's EverQuest inventory dumps without logging them in. Everything stays on this PC; item links open EQResource."
+                    text: "Search every character's EverQuest inventory dumps without logging them in. Everything stays on this PC. The only network use is item links to EQResource and the check for a newer version on GitHub."
                     color: Theme.text
                     font.pixelSize: Theme.fontBody
                     wrapMode: Text.WordWrap

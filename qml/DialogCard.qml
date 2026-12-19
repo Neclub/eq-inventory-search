@@ -7,6 +7,9 @@ Popup {
     id: dialog
 
     property string title: ""
+    // Dialogs with their own action buttons hide the built-in Close and name the button to focus.
+    property bool showClose: true
+    property Item initialFocusItem: null
     default property alias body: bodyColumn.data
 
     parent: Overlay.overlay
@@ -79,12 +82,14 @@ Popup {
             }
         }
         Rectangle {
+            visible: dialog.showClose
             Layout.fillWidth: true
             implicitHeight: 1
             color: Theme.hairline
         }
         AppButton {
             id: closeButton
+            visible: dialog.showClose
             text: "Close"
             variant: "primary"
             Layout.alignment: Qt.AlignRight
@@ -94,5 +99,5 @@ Popup {
         }
     }
 
-    onOpened: closeButton.forceActiveFocus()
+    onOpened: (initialFocusItem ? initialFocusItem : closeButton).forceActiveFocus()
 }

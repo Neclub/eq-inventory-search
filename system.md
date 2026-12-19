@@ -6,8 +6,8 @@ the screen, or the themes. If the vision changes, update this file in the same c
 ## Purpose
 
 Search every character's EverQuest inventory without logging each one in.
-It is built for one person on their own Windows PC: no accounts, no multi-user install, no network
-except opening an item page in the browser.
+It is built for one person on their own Windows PC: no accounts, no multi-user install, and no network
+use except opening an item page in the browser and the update check on GitHub (see **Updates**).
 
 People with poor eyesight use this app. Readability is a requirement, not a nice-to-have.
 
@@ -20,6 +20,8 @@ People with poor eyesight use this app. Readability is a requirement, not a nice
   - `RosterModel` owns the characters (`std::unique_ptr`).
   - `ResultsModel` is the virtualized results table (rows point into the roster).
   - `InventoryStore` is the one object QML talks to (`Store` singleton).
+  - `UpdateChecker` (`Updater` singleton) is the update check and installer launcher; the pure parts
+    (version compare, release JSON, trusted URL) live in `UpdateRelease` inside `inventory_core` so tests cover them.
 - Parsing runs on a worker thread (`QtConcurrent`). The window never freezes while loading.
 - Memory: RAII and Qt parent/child only. No bare `new`/`delete`. The results model is cleared
   before any roster change that could free the rows it points to.
@@ -89,6 +91,36 @@ Item ID is link-styled and opens `https://items.eqresource.com/items.php?id={ID}
 Click the ID, double-click a row, press Enter on a selected row, or use the **Inspect** button
 (enabled only when a row is selected).
 
+## Updates
+
+This is the app's only network use besides the item links. It talks to GitHub and nothing else.
+
+- About 1.5 seconds after the window opens, the app makes **one quiet request** to
+  `https://api.github.com/repos/Neclub/eq-offline-inventory-search/releases/latest` (class `UpdateChecker`,
+  Qt Network, on the GUI thread's event loop, 15-second timeout). It never blocks the window.
+- Offline, rate-limited, a bad answer, or no newer version: **nothing is shown**. Capture mode
+  (`EQ_CAPTURE`) never checks on its own.
+- A newer version is the release tag (`v3.1.0`) compared as a dotted number against the running version
+  (`project()` in `CMakeLists.txt`). Drafts, pre-releases, and tags that are not plain numbers are ignored.
+- When one exists, a card over the dim scrim (`UpdateDialog.qml`) says which version is ready and asks
+  **Download and install** or **Not now**. Not now just closes it; it asks again on the next launch.
+  **What's new** opens the release page in the browser.
+- Download and install fetches the release's `.msi` into `%TEMP%\EQOfflineInventory-update\` with a progress
+  bar and a Cancel button. Only an `https://github.com/Neclub/eq-offline-inventory-search/releases/download/...`
+  installer is ever accepted. The file must match GitHub's published SHA-256 (and size); otherwise it is
+  deleted and the dialog says so. Nothing is run without the user clicking Download and install.
+- Then the app closes and a small hidden script runs Windows Installer with a progress-only window
+  (`msiexec /i ... /passive /norestart`, no admin prompt, same `UpgradeCode` so it upgrades in place), keeps the
+  desktop shortcut if the user had one, and **opens the app again** (the new version, or the old one if setup
+  failed or was cancelled). The leftovers are cleared on the next launch.
+- **Help → Check for updates** runs the same check on demand and also reports "You're up to date" or the
+  problem. The dialog is blocked from closing (Esc, outside click) while a download is running; Cancel stops it.
+- To ship an update: raise the version in `CMakeLists.txt`, run `build.bat`, create a GitHub release tagged
+  `v{version}`, and attach `dist\EQOfflineInventory-Setup-{version}.msi`. A release without an `.msi` asset is
+  treated as "no update".
+- Dev only: `EQ_UPDATE_TEST_VERSION=2.0.0` makes the app believe it is an older version, so the prompt can be
+  tried against the real latest release.
+
 ## Screen rules
 
 These are not optional.
@@ -119,7 +151,7 @@ These are not optional.
 - Designed empty states: no files loaded, no matches.
 - Status strip: "7 files loaded · 3,861 results" with a green dot when healthy, amber when files were skipped
   or unreadable lines were ignored (both counts are spelled out in the text).
-- Help (How to use, Themes, About) are custom cards over a dim scrim. The card body scrolls on short windows.
+- Help (How to use, Themes, Check for updates, About) are custom cards over a dim scrim. The card body scrolls on short windows.
 - **How to use** starts with "Get your files out of EverQuest": the in-game commands
   `/outputfile inventory` and `/outputfile realestate`, each with its own **Copy** button (one command
   per button, because the game accepts one command at a time; the button reads "Copied" for ~2 seconds),
@@ -172,12 +204,18 @@ run_gui.bat        :: build, then run the staged app without installing
   optional, off by default), and registers in **Settings → Apps**. It uses pure Windows Installer UI
   tables and `mszip` compression (no `.exe` stub or custom-action DLLs) to avoid antivirus false positives.
   Keep its `UpgradeCode` unchanged so upgrades work.
+  The progress window uses plain wording ("Installing…" or "Removing…" title, steps like "Copying files...",
+  no file or folder details) via `ProgressText` entries; a new install step needs one too.
+  The title is one label whose text (`ProgressTitle`) is set before the window opens. Never stack two
+  labels in the same spot, and never mark installer labels `Transparent`: Windows Installer paints them on
+  top of each other.
 - `build\app\` is the staged app the installer packs: the exe, the Qt runtime (`windeployqt`), and the
   MSVC runtime DLLs copied app-local (no `vc_redist`, so no admin rights are ever needed).
   It is rebuilt on every build, so close a running copy of it before building.
 
 - `parser_tests` (Qt Test) covers file names, all three dump blocks, real estate, malformed lines,
-  newest-file-wins, and the Windows-1252 fallback. Tests that need the private sample files skip
+  newest-file-wins, the Windows-1252 fallback, and the update logic (version comparison, reading the GitHub
+  release JSON, trusted installer URLs). Tests that need the private sample files skip
   when `Design INFO/` is absent.
 - `icon_forge` regenerates the PNGs and `app.ico` from `assets/icon.svg`.
 
