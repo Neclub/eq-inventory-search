@@ -33,6 +33,9 @@ To try a build without installing it, run `run_gui.bat` (it starts `build\app\EQ
 4. Click an **Item ID** (or double-click a row) to open the item on EQResource.
 5. Click an **Item Name** to copy it, then paste it into the in-game search.
 
+The full user guide is the [wiki](https://github.com/Neclub/eq-offline-inventory-search/wiki)
+(also **Help → Online guide (wiki)** in the app). Its source pages are in [`wiki/`](wiki).
+
 Pick from 10 color themes with the theme dropdown in the header (or **Help → Themes**).
 
 ## Updates

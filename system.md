@@ -7,7 +7,8 @@ the screen, or the themes. If the vision changes, update this file in the same c
 
 Search every character's EverQuest inventory without logging each one in.
 It is built for one person on their own Windows PC: no accounts, no multi-user install, and no network
-use except opening an item page in the browser and the update check on GitHub (see **Updates**).
+use except opening an item page or the online guide in the browser and the update check on GitHub
+(see **Updates**).
 
 People with poor eyesight use this app. Readability is a requirement, not a nice-to-have.
 
@@ -93,7 +94,7 @@ Click the ID, double-click a row, press Enter on a selected row, or use the **In
 
 ## Updates
 
-This is the app's only network use besides the item links. It talks to GitHub and nothing else.
+This is the app's only network use besides the item links and the online guide link. It talks to GitHub and nothing else.
 
 - About 1.5 seconds after the window opens, the app makes **one quiet request** to
   `https://api.github.com/repos/Neclub/eq-offline-inventory-search/releases/latest` (class `UpdateChecker`,
@@ -152,6 +153,9 @@ These are not optional.
 - Status strip: "7 files loaded · 3,861 results" with a green dot when healthy, amber when files were skipped
   or unreadable lines were ignored (both counts are spelled out in the text).
 - Help (How to use, Themes, Check for updates, About) are custom cards over a dim scrim. The card body scrolls on short windows.
+- **Help → Online guide (wiki)** opens `https://github.com/Neclub/eq-offline-inventory-search/wiki` in the
+  browser. The wiki's source pages live in `wiki/` in this repo; when app behavior changes, update the
+  matching wiki page and push it to the GitHub wiki repo (`eq-offline-inventory-search.wiki.git`).
 - **How to use** starts with "Get your files out of EverQuest": the in-game commands
   `/outputfile inventory` and `/outputfile realestate`, each with its own **Copy** button (one command
   per button, because the game accepts one command at a time; the button reads "Copied" for ~2 seconds),

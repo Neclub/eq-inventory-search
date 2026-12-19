@@ -3,9 +3,11 @@ import QtQuick.Controls.Basic
 import QtQuick.Layouts
 import EQInventory.Backend
 
-// Help menu: How to use, Themes (with swatches), Check for updates, About.
+// Help menu: How to use, Online guide, Themes (with swatches), Check for updates, About.
 Menu {
     id: menu
+
+    readonly property string wikiUrl: "https://github.com/Neclub/eq-offline-inventory-search/wiki"
 
     signal howToUseRequested()
     signal aboutRequested()
@@ -38,6 +40,12 @@ Menu {
         text: "How to use"
         iconName: "help"
         onTriggered: menu.howToUseRequested()
+    }
+
+    AppMenuItem {
+        text: "Online guide (wiki)"
+        iconName: "external"
+        onTriggered: Qt.openUrlExternally(menu.wikiUrl)
     }
 
     Menu {

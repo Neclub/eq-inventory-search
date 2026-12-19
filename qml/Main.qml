@@ -266,7 +266,7 @@ ApplicationWindow {
                     font.pixelSize: Theme.fontBody
                 }
                 Text {
-                    text: "Search every character's EverQuest inventory dumps without logging them in. Everything stays on this PC. The only network use is item links to EQResource and the check for a newer version on GitHub."
+                    text: "Search every character's EverQuest inventory dumps without logging them in. Everything stays on this PC. The only network use is item links to EQResource, the check for a newer version on GitHub, and opening the online guide."
                     color: Theme.text
                     font.pixelSize: Theme.fontBody
                     wrapMode: Text.WordWrap
