@@ -25,7 +25,7 @@ h1 { font-size: 30px; font-weight: 600; }
 .mono { font-family: "Cascadia Mono", Consolas, monospace; }
 .chip {
   display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 16px;
-  border-radius: 19px; border: 1.5px solid var(--primary); background: var(--chip);
+  border-radius: 9px; border: 1.5px solid var(--primary); background: var(--chip);
   font-size: 17px; white-space: nowrap;
 }
 .chip.off { border-color: var(--hairline); background: var(--raised); color: var(--text2); border-style: dashed; }

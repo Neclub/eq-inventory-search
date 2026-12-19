@@ -105,6 +105,11 @@ Item {
                     onClicked: Store.sortBy(index)
                     Accessible.name: "Sort by " + root.headers[index]
 
+                    // Item Name header: tell the user names can be clicked to copy.
+                    ToolTip.visible: index === 1 && hovered
+                    ToolTip.delay: 600
+                    ToolTip.text: "Click an item name in the list to copy it to your clipboard"
+
                     contentItem: Item {
                         RowLayout {
                             anchors.verticalCenter: parent.verticalCenter

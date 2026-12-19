@@ -72,6 +72,7 @@ Rows named `Empty` or with ID 0 are skipped quietly. Malformed lines are counted
   every other filter. Reset clears it.
 - Server and Slot dropdowns, both default to All.
 - Location chips: Equipped, Bags, Bank, Shared Bank, Key Ring, Real Estate on; Gear list off.
+  They sit in an equal-width 2-column grid, with Gear list on its own full-width row.
 - Click a header to sort; click again to reverse. Default sort is character, then item name.
   Sorting is natural (Slot2 before Slot10).
 - Unchecking a character hides their items. Shared bank is not merged across characters.
@@ -135,8 +136,9 @@ These are not optional.
 - Motion is 140–200ms ease-out and never required. It turns off when Windows "Show animations" is off.
 - Layout: header (icon with gold halo, title, version pill, subtitle, theme dropdown,
   Help menu) → left rail card (Loaded Characters, Filters) + results card → status strip.
-- Loaded Characters are **compact chips** that wrap onto new rows, so every character is always visible
-  (never a scrolling list). A chip shows a check when included and an empty ring when hidden, so state
+- Loaded Characters are **equal-width chips in a 3-column grid**, so names line up and every character
+  is always visible (never a scrolling list). Chip text is left-aligned and long names elide ("…").
+  Character and location chips are 8px-radius tiles, not pills. A chip shows a check when included and an empty ring when hidden, so state
   never relies on color alone. Click or Space toggles; right-click or the Menu key offers
   "Show only {name}", "Show all characters", and "Remove {name}"; Delete removes.
   Server, persona class, files (inventory / house), and item count are in the tooltip.
@@ -164,8 +166,8 @@ These are not optional.
   `/outputfile inventory` and `/outputfile realestate`, each with its own **Copy** button (one command
   per button, because the game accepts one command at a time; the button reads "Copied" for ~2 seconds),
   the saved file names, and a tip to make a social hotkey for each command. Loading and searching follow.
-- Icon: photorealistic brown leather backpack with brass buckles and a brass magnifying glass (a character's
-  inventory, not a chest), transparent background, 16–256px in `app.ico`.
+- Icon: photorealistic wide, bulging brown leather backpack stuffed with fantasy gear (sword, crystal staff,
+  scrolls, bow, potion, round shield) and a brass magnifying glass (a character's inventory, not a chest), transparent background, 16–256px in `app.ico`.
 
 Keyboard: `Ctrl+F` search box, `Ctrl+O` add files, `Ctrl+Shift+O` add folder,
 `F1` help.

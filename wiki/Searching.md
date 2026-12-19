@@ -31,6 +31,7 @@ The table updates as you type.
 | Real Estate | items in houses, from the real-estate file | yes |
 | Gear list | a second listing of equipped gear and its augments | **no** |
 
+The chips sit two to a row, with Gear list on its own row at the bottom.
 Gear list is off by default because it repeats what is already under Equipped.
 
 ## Hiding characters

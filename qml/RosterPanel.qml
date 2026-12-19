@@ -179,20 +179,22 @@ ColumnLayout {
         }
     }
 
-    // Every character is visible as a chip (unless collapsed); chips wrap onto new rows.
-    Flow {
+    // Every character is visible as a chip (unless collapsed), in equal-width columns so names line up.
+    GridLayout {
         id: chips
         visible: panel.hasCharacters && !panel.collapsed
         Layout.fillWidth: true
-        spacing: 6
+        columns: 3
+        uniformCellWidths: true
+        columnSpacing: 6
+        rowSpacing: 6
 
         Repeater {
             model: Store.roster
-            delegate: CharacterChip {}
-        }
-
-        move: Transition {
-            NumberAnimation { properties: "x,y"; duration: Theme.durMed; easing.type: Easing.OutCubic }
+            delegate: CharacterChip {
+                Layout.fillWidth: true
+                Layout.preferredWidth: 1
+            }
         }
     }
 

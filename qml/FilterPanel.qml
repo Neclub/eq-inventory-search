@@ -86,9 +86,12 @@ ColumnLayout {
     }
 
     FieldLabel { text: "Location" }
-    Flow {
+    GridLayout {
         Layout.fillWidth: true
-        spacing: 6
+        columns: 2
+        uniformCellWidths: true
+        columnSpacing: 6
+        rowSpacing: 6
 
         Repeater {
             model: [
@@ -103,6 +106,9 @@ ColumnLayout {
             delegate: Chip {
                 required property var modelData
                 text: modelData.label
+                Layout.fillWidth: true
+                Layout.preferredWidth: 1
+                Layout.columnSpan: modelData.flag === 64 ? 2 : 1
                 checked: (Store.groupMask & modelData.flag) !== 0
                 onClicked: Store.toggleGroup(modelData.flag)
                 ToolTip.visible: hovered && modelData.flag === 64

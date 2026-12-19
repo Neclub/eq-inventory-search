@@ -3,7 +3,7 @@ import QtQuick.Controls.Basic
 import QtQuick.Layouts
 import EQInventory.Backend
 
-// One loaded character as a compact toggle chip.
+// One loaded character as a toggle chip that fills its grid cell (long names elide).
 // Click (or Space) includes or hides their items; right-click (or the Menu key) for
 // "Show only", "Show all", and "Remove"; Delete removes. Details are in the tooltip.
 AbstractButton {
@@ -21,7 +21,7 @@ AbstractButton {
     hoverEnabled: true
     focusPolicy: Qt.StrongFocus
     implicitHeight: 32
-    implicitWidth: row.implicitWidth + 24
+    implicitWidth: row.implicitWidth + 16
     onClicked: Store.setCharacterEnabled(index, !included)
 
     Accessible.role: Accessible.CheckBox
@@ -46,8 +46,12 @@ AbstractButton {
     contentItem: Item {
         RowLayout {
             id: row
-            anchors.centerIn: parent
-            spacing: 6
+            anchors.left: parent.left
+            anchors.right: parent.right
+            anchors.leftMargin: 8
+            anchors.rightMargin: 8
+            anchors.verticalCenter: parent.verticalCenter
+            spacing: 4
 
             // Check when included, empty ring when hidden: same width, so chips never jump.
             Item {
@@ -78,6 +82,8 @@ AbstractButton {
                 color: chip.included || chip.hovered ? Theme.text : Theme.textSecondary
                 font.pixelSize: Theme.fontBody
                 font.weight: chip.included ? Theme.weightStrong : Theme.weightNormal
+                elide: Text.ElideRight
+                Layout.fillWidth: true
                 Layout.alignment: Qt.AlignVCenter
                 Behavior on color { ColorAnimation { duration: Theme.durFast } }
             }
@@ -87,7 +93,7 @@ AbstractButton {
     background: Item {
         Rectangle {
             anchors.fill: parent
-            radius: height / 2
+            radius: Theme.radiusControl
             color: chip.included ? Theme.chipOn : (chip.hovered ? Theme.raisedHover : "transparent")
             border.width: chip.included && Theme.highContrast ? 2 : 1
             border.color: chip.included ? (Theme.highContrast ? Theme.link : Theme.primary)
@@ -98,7 +104,7 @@ AbstractButton {
         Rectangle {
             anchors.fill: parent
             anchors.margins: -(Theme.focusWidth + 2)
-            radius: height / 2
+            radius: Theme.radiusControl + Theme.focusWidth + 2
             color: "transparent"
             border.width: Theme.focusWidth
             border.color: Theme.focus

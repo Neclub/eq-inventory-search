@@ -24,8 +24,9 @@ older. Use this to look at an old snapshot on purpose.
 
 ## The character chips
 
-Every loaded character is a chip in **Loaded Characters**. All of them are always visible; they wrap
-onto new rows instead of scrolling.
+Every loaded character is a chip in **Loaded Characters**. All of them are always visible in a tidy
+grid, three to a row, so the names line up. A very long name is shortened with "…"; hover the chip
+to see it in full.
 
 - A **check** means the character's items are included in results. An **empty ring** means hidden.
 - **Click** (or **Space**) toggles a chip.
